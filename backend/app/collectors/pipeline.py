@@ -147,7 +147,7 @@ def _run(
         for t in existing_rows:
             t.last_verified_at = now
             if t.verification_status in (VerificationStatus.NEEDS_REFRESH,):
-                t.verification_status = VerificationStatus.SOURCE_VERIFIED
+                t.verification_status = adapter.trust
         source.last_success_at = now
         db.commit()
         return report
@@ -191,7 +191,7 @@ def _run(
                 level=c.level,
                 age_group=c.age_group,
                 training_type=c.training_type,
-                verification_status=VerificationStatus.SOURCE_VERIFIED,
+                verification_status=adapter.trust,
                 last_verified_at=now,
             )
         )
@@ -221,7 +221,7 @@ def _run(
         before = snapshot(t)
         t.end_time, t.title, t.level = c.end_time, c.title, c.level
         t.training_type, t.coach_name, t.age_group = c.training_type, c.coach_name, c.age_group
-        t.verification_status, t.last_verified_at = VerificationStatus.SOURCE_VERIFIED, now
+        t.verification_status, t.last_verified_at = adapter.trust, now
         notify_template_change(db, t, before)
         report.updated += 1
 
@@ -229,7 +229,7 @@ def _run(
         t = by_id[e.id]
         t.last_verified_at = now
         if t.verification_status != VerificationStatus.OWNER_CONFIRMED:
-            t.verification_status = VerificationStatus.SOURCE_VERIFIED
+            t.verification_status = adapter.trust
 
     for e in d.missing:
         t = by_id[e.id]
@@ -264,3 +264,27 @@ def _run(
     source.last_hash, source.last_success_at = digest, now
     db.commit()
     return report
+
+
+def preview(db: Session, adapter: Adapter, content: bytes) -> dict:
+    """Dry run for the admin UI: parse + normalize + validate, change nothing."""
+    raw = adapter.parse(content)
+    aliases = dict(
+        db.execute(select(SportAlias.normalized, Sport.slug).join(SportAlias.sport)).all()
+    )
+    items, errors = normalize(raw, aliases, adapter.default_location_slug)
+    valid, issues = validate(items)
+    return {
+        "parsed": len(raw),
+        "valid": len(valid),
+        "trust": adapter.trust,
+        "errors": (errors + [f"{i.message}: {i.item.title}" for i in issues])[:100],
+        "items": [
+            {
+                **c.__dict__,
+                "start_time": c.start_time.strftime("%H:%M"),
+                "end_time": c.end_time.strftime("%H:%M"),
+            }
+            for c in valid[:300]
+        ],
+    }

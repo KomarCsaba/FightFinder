@@ -87,7 +87,7 @@ def due_source_ids(db, now: datetime | None = None, min_age: timedelta = timedel
         select(DataSource.id).where(
             DataSource.is_active.is_(True),
             DataSource.usage_permitted.is_(True),
-            DataSource.adapter.is_not(None),
+            or_(DataSource.adapter.is_not(None), DataSource.config.is_not(None)),
             DataSource.url.is_not(None),
             or_(DataSource.last_fetched_at.is_(None), DataSource.last_fetched_at < now - min_age),
         )
@@ -105,14 +105,15 @@ def collect_due_sources() -> int:
 
 @celery.task(name="collect.source", rate_limit="6/m")
 def collect_source(source_id: int) -> dict:
-    from app.collectors.base import REGISTRY
+    from app.collectors.base import adapter_for
     from app.collectors.pipeline import run_source
     from app.modules.quality.models import DataSource
 
     with SessionLocal() as db:
         source = db.get(DataSource, source_id)
-        if source is None or source.adapter not in REGISTRY:
+        adapter = adapter_for(source) if source else None
+        if adapter is None:
             return {"status": "skipped"}
-        report = run_source(db, source, REGISTRY[source.adapter]())
+        report = run_source(db, source, adapter)
         log.info("source %s: %s", source_id, report.status)
         return {"status": report.status}

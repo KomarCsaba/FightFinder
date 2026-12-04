@@ -17,6 +17,8 @@ class DataSource(TimestampMixin, Base):
     kind: Mapped[SourceKind] = mapped_column(String(20))
     url: Mapped[str | None] = mapped_column(String(1000))
     adapter: Mapped[str | None] = mapped_column(String(120))  # adapter registry key
+    # Data-defined adapter (app/collectors/configured.py) when no code adapter exists.
+    config: Mapped[dict | None] = mapped_column(JSON(none_as_null=True))
     # Has the source's terms / robots.txt been reviewed and use permitted?
     usage_permitted: Mapped[bool] = mapped_column(default=False)
     is_active: Mapped[bool] = mapped_column(default=True)

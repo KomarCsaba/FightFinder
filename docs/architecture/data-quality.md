@@ -29,3 +29,23 @@ class template therefore carries a verification status, a source and a last-veri
 
 The nightly `mark_stale` job downgrades data nobody has re-confirmed. Users can report
 wrong data through `POST /api/v1/reports`.
+
+## Source formats
+
+Most sources need no code: an admin creates the source with a data-defined parser
+config (`DataSource.config`, see `backend/app/collectors/configured.py`) and checks the
+result with a dry-run preview from an uploaded copy before the source is permitted.
+
+| Format | Parser | Notes |
+|---|---|---|
+| HTML table, days as columns | `html_grid` | time may be in the first column |
+| HTML table, one class per row | `html_records` | columns found by header names (Nap, Időpont, Edzés, Edző…) |
+| Page text | `html_text` | "Hétfő" headings followed by "18:00-19:30 BJJ" lines |
+| JavaScript-rendered page | any `html_*` + `render_js` | headless Chromium in the collector container; every request SSRF-checked, images/fonts blocked |
+| PDF | `pdf` | PyMuPDF tables → text layer → OCR for scans |
+| Image / poster | `image` | Tesseract (hun+eng); results stay `uncertain` until confirmed |
+| Excel | `xlsx` | blank day cells inherit the row above (merged cells) |
+| CSV | `csv` | delimiter sniffing, UTF-8 or Windows-1250 |
+
+Changing a source's URL, adapter or config revokes its permission until it is reviewed
+again. Sites with quirks still get a small code adapter in `collectors/adapters/`.

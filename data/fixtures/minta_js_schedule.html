@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><title>Órarend</title></head>
+<body>
+<div id="app">Betöltés…</div>
+<script>
+  // Simulates a site that renders its timetable client-side from JSON.
+  const data = [
+    ["Hétfő", "18:00-19:30", "Muay Thai kezdő"],
+    ["Kedd", "18:00-19:30", "BJJ gi"],
+    ["Csütörtök", "19:30-21:00", "MMA sparring"],
+  ];
+  setTimeout(() => {
+    const rows = data.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("");
+    document.getElementById("app").innerHTML =
+      `<table class="schedule"><tr><th>Nap</th><th>Időpont</th><th>Edzés</th></tr>${rows}</table>`;
+  }, 150);
+</script>
+</body></html>

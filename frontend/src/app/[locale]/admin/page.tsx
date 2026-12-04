@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/auth/provider";
 import { apiFetch, HttpError, useApi } from "@/lib/auth/client-api";
 import type { Me } from "@/lib/account-types";
 import { ErrorNote, RequireAuth } from "@/components/require-auth";
+import { Sources } from "./sources";
 
 type Stats = {
   classes_by_status: Record<string, number>;
@@ -26,7 +27,6 @@ type Change = {
 };
 type Report = { id: number; gym_id: number | null; class_template_id: number | null; category: string; message: string; created_at: string };
 type ClaimRow = { id: number; gym_name: string; user_email: string | null; message: string; evidence_url: string | null; created_at: string };
-type Source = { id: number; gym_id: number; kind: string; url: string | null; adapter: string | null; usage_permitted: boolean; is_active: boolean; last_status: string | null; last_success_at: string | null };
 
 const TABS = ["changes", "reports", "claims", "sources"] as const;
 
@@ -235,39 +235,5 @@ function Claims() {
         </li>
       ))}
     </ul>
-  );
-}
-
-function Sources() {
-  const { data } = useApi<Source[]>("/admin/sources");
-  return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm">
-        <thead className="text-left text-muted">
-          <tr>
-            <th className="p-2">#</th>
-            <th className="p-2">gym</th>
-            <th className="p-2">kind</th>
-            <th className="p-2">adapter</th>
-            <th className="p-2">permitted</th>
-            <th className="p-2">status</th>
-            <th className="p-2">last success</th>
-          </tr>
-        </thead>
-        <tbody>
-          {data?.map((s) => (
-            <tr key={s.id} className="border-t border-border">
-              <td className="p-2">{s.id}</td>
-              <td className="p-2">{s.gym_id}</td>
-              <td className="p-2">{s.kind}</td>
-              <td className="p-2">{s.adapter ?? "—"}</td>
-              <td className="p-2">{s.usage_permitted ? "✓" : "✗"}</td>
-              <td className={`p-2 ${s.last_status === "error" || s.last_status === "suspicious" ? "text-rose-400" : ""}`}>{s.last_status ?? "—"}</td>
-              <td className="p-2">{s.last_success_at?.slice(0, 16).replace("T", " ") ?? "—"}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
   );
 }

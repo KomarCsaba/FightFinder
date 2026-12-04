@@ -357,9 +357,12 @@ def revoke_member(
 class SourceOut(ApiModel):
     id: int
     gym_id: int
+    gym_name: str | None = None
     kind: str
     url: str | None
     adapter: str | None
+    config: dict | None
+    notes: str | None
     usage_permitted: bool
     is_active: bool
     last_fetched_at: datetime | None
@@ -368,14 +371,89 @@ class SourceOut(ApiModel):
     last_report: dict | None
 
 
+def _source_out(db: Session, s: DataSource) -> SourceOut:
+    out = SourceOut.model_validate(s)
+    gym = db.get(Gym, s.gym_id)
+    out.gym_name = gym.name if gym else None
+    return out
+
+
 @router.get("/sources", response_model=list[SourceOut])
 def list_sources(_: User = Depends(admin), db: Session = Depends(get_db)):
-    return db.scalars(select(DataSource).order_by(DataSource.id)).all()
+    return [_source_out(db, s) for s in db.scalars(select(DataSource).order_by(DataSource.id))]
+
+
+@router.get("/source-adapters")
+def source_adapters(_: User = Depends(admin)):
+    """Code adapters and the data-defined parser formats an admin can choose from."""
+    from typing import get_args
+
+    from app.collectors.configured import ParserName
+
+    return {"adapters": sorted(REGISTRY), "parsers": list(get_args(ParserName))}
+
+
+def _check_config(config: dict | None) -> dict | None:
+    if config is None:
+        return None
+    from pydantic import ValidationError
+
+    from app.collectors.configured import SourceConfig
+
+    try:
+        return SourceConfig.model_validate(config).model_dump(exclude_none=True)
+    except ValidationError as e:
+        raise HTTPException(422, e.errors(include_url=False, include_context=False)) from e
+
+
+def _kind(adapter: str | None, config: dict | None) -> str:
+    from app.collectors.configured import KIND
+
+    if adapter:
+        return REGISTRY[adapter].kind
+    return KIND[config["parser"]] if config else "manual"
+
+
+class SourceIn(BaseModel):
+    gym_id: int
+    url: str | None = Field(None, max_length=1000, pattern=r"^https?://")
+    adapter: str | None = None
+    config: dict | None = None
+    notes: str | None = Field(None, max_length=4000)
+
+
+@router.post("/sources", response_model=SourceOut, status_code=201)
+def create_source(body: SourceIn, user: User = Depends(admin), db: Session = Depends(get_db)):
+    if not db.get(Gym, body.gym_id):
+        raise HTTPException(422, "Unknown gym")
+    if body.adapter and body.adapter not in REGISTRY:
+        raise HTTPException(422, "Unknown adapter")
+    config = _check_config(body.config)
+    # New sources are never permitted automatically: terms and robots.txt are reviewed
+    # first and the outcome recorded in `notes`.
+    s = DataSource(
+        gym_id=body.gym_id,
+        url=body.url,
+        adapter=body.adapter,
+        config=config,
+        notes=body.notes,
+        kind=_kind(body.adapter, config),
+        usage_permitted=False,
+    )
+    db.add(s)
+    db.flush()
+    audit(db, user, "source.create", "source", s.id, body.model_dump(mode="json"))
+    db.commit()
+    return _source_out(db, s)
 
 
 class SourcePatch(BaseModel):
     usage_permitted: bool | None = None
     is_active: bool | None = None
+    url: str | None = Field(None, max_length=1000, pattern=r"^https?://")
+    adapter: str | None = None
+    config: dict | None = None
+    notes: str | None = Field(None, max_length=4000)
 
 
 @router.patch("/sources/{source_id}", response_model=SourceOut)
@@ -386,26 +464,91 @@ def update_source(
     if not s:
         raise HTTPException(404, "Not found")
     changes = body.model_dump(exclude_unset=True)
+    if "adapter" in changes and changes["adapter"] and changes["adapter"] not in REGISTRY:
+        raise HTTPException(422, "Unknown adapter")
+    if "config" in changes:
+        changes["config"] = _check_config(changes["config"])
+    if changes.get("usage_permitted") and not (changes.get("notes") or s.notes):
+        raise HTTPException(422, "Record the terms / robots.txt review in notes first")
+    if {"url", "adapter", "config"} & changes.keys() and "usage_permitted" not in changes:
+        changes["usage_permitted"] = False  # a different source needs a new review
     for k, v in changes.items():
         setattr(s, k, v)
-    audit(db, user, "source.update", "source", source_id, changes)
+    if {"adapter", "config"} & changes.keys():
+        s.kind = _kind(s.adapter, s.config)
+        s.last_hash = None
+    audit(
+        db,
+        user,
+        "source.update",
+        "source",
+        source_id,
+        body.model_dump(mode="json", exclude_unset=True),
+    )
     db.commit()
-    return s
+    return _source_out(db, s)
+
+
+class PreviewIn(BaseModel):
+    # Upload a saved copy (PDF, image, xlsx, csv, html) instead of fetching: lets an
+    # admin build the config before the source is permitted.
+    content_base64: str | None = Field(None, max_length=7_000_000)
+    config: dict | None = None
+
+
+@router.post("/sources/{source_id}/preview")
+def preview_source(
+    source_id: int,
+    body: PreviewIn,
+    _: User = Depends(admin),
+    db: Session = Depends(get_db),
+):
+    import base64
+    import binascii
+
+    from app.collectors.base import adapter_for
+    from app.collectors.configured import ConfiguredAdapter
+    from app.collectors.pipeline import preview
+
+    s = db.get(DataSource, source_id)
+    if not s:
+        raise HTTPException(404, "Not found")
+    config = _check_config(body.config)
+    adapter = ConfiguredAdapter(config) if config else adapter_for(s)
+    if adapter is None:
+        raise HTTPException(422, "Choose an adapter or a parser config")
+    try:
+        if body.content_base64:
+            content = base64.b64decode(body.content_base64, validate=True)
+        elif not s.usage_permitted:
+            raise HTTPException(409, "Source not permitted yet: upload a saved copy to preview")
+        elif not s.url:
+            raise HTTPException(422, "Source has no URL")
+        else:
+            content = adapter.fetch(s.url)
+        return preview(db, adapter, content)
+    except HTTPException:
+        raise
+    except (binascii.Error, ValueError) as e:
+        raise HTTPException(422, f"{type(e).__name__}: {e}") from e
+    except Exception as e:  # noqa: BLE001 – parser/fetch failures are shown to the admin
+        return {"parsed": 0, "valid": 0, "errors": [f"{type(e).__name__}: {e}"], "items": []}
 
 
 @router.post("/sources/{source_id}/run")
 def run_source_now(source_id: int, user: User = Depends(admin), db: Session = Depends(get_db)):
-    """Manual trigger (normally Celery Beat). Runs synchronously for now."""
+    """Manual trigger (normally Celery Beat)."""
+    from app.collectors.base import adapter_for
     from app.collectors.pipeline import run_source
 
     s = db.get(DataSource, source_id)
     if not s:
         raise HTTPException(404, "Not found")
-    adapter_cls = REGISTRY.get(s.adapter or "")
-    if adapter_cls is None:
-        raise HTTPException(422, "Source has no registered adapter")
+    adapter = adapter_for(s)
+    if adapter is None:
+        raise HTTPException(422, "Source has no adapter or parser config")
     audit(db, user, "source.run", "source", source_id)
-    report = run_source(db, s, adapter_cls())
+    report = run_source(db, s, adapter)
     return report.__dict__
 
 

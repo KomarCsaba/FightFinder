@@ -9,7 +9,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from datetime import time
 
-from app.core.enums import AgeGroup, SkillLevel, SourceKind, TrainingType
+from app.core.enums import AgeGroup, SkillLevel, SourceKind, TrainingType, VerificationStatus
 
 
 @dataclass
@@ -52,6 +52,8 @@ class Adapter(ABC):
     key: str
     kind: SourceKind
     default_location_slug: str | None = None
+    # Status given to classes this adapter creates or confirms (OCR -> uncertain).
+    trust: VerificationStatus = VerificationStatus.SOURCE_VERIFIED
 
     @abstractmethod
     def parse(self, content: bytes) -> list[RawClass]: ...
@@ -68,3 +70,16 @@ REGISTRY: dict[str, type[Adapter]] = {}
 def register(cls: type[Adapter]) -> type[Adapter]:
     REGISTRY[cls.key] = cls
     return cls
+
+
+def adapter_for(source) -> Adapter | None:
+    """Code adapter registered under `source.adapter`, else one built from `source.config`."""
+    import app.collectors.adapters  # noqa: F401  (registers code adapters)
+
+    if source.adapter and source.adapter in REGISTRY:
+        return REGISTRY[source.adapter]()
+    if getattr(source, "config", None):
+        from app.collectors.configured import ConfiguredAdapter
+
+        return ConfiguredAdapter(source.config)
+    return None

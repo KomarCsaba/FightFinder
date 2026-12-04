@@ -1,0 +1,8564 @@
+{
+ "components": {
+  "schemas": {
+   "AgeGroup": {
+    "enum": [
+     "kids",
+     "junior",
+     "adult"
+    ],
+    "title": "AgeGroup",
+    "type": "string"
+   },
+   "AuditOut": {
+    "properties": {
+     "action": {
+      "title": "Action",
+      "type": "string"
+     },
+     "actor_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Actor Id"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "data": {
+      "additionalProperties": true,
+      "title": "Data",
+      "type": "object"
+     },
+     "entity_id": {
+      "title": "Entity Id",
+      "type": "string"
+     },
+     "entity_type": {
+      "title": "Entity Type",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "id",
+     "actor_id",
+     "action",
+     "entity_type",
+     "entity_id",
+     "data",
+     "created_at"
+    ],
+    "title": "AuditOut",
+    "type": "object"
+   },
+   "BusyIn": {
+    "properties": {
+     "end": {
+      "format": "time",
+      "title": "End",
+      "type": "string"
+     },
+     "start": {
+      "format": "time",
+      "title": "Start",
+      "type": "string"
+     },
+     "weekday": {
+      "maximum": 6.0,
+      "minimum": 0.0,
+      "title": "Weekday",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "weekday",
+     "start",
+     "end"
+    ],
+    "title": "BusyIn",
+    "type": "object"
+   },
+   "ChangeRequestOut": {
+    "properties": {
+     "action": {
+      "title": "Action",
+      "type": "string"
+     },
+     "class_template_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Class Template Id"
+     },
+     "class_title": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Class Title"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "current": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Current"
+     },
+     "gym_id": {
+      "title": "Gym Id",
+      "type": "integer"
+     },
+     "gym_name": {
+      "title": "Gym Name",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "gym_id",
+     "gym_name",
+     "action",
+     "class_template_id",
+     "class_title",
+     "current",
+     "payload",
+     "status",
+     "reason",
+     "created_at"
+    ],
+    "title": "ChangeRequestOut",
+    "type": "object"
+   },
+   "ClaimAdminOut": {
+    "properties": {
+     "contact_phone": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Contact Phone"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "evidence_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Evidence Url"
+     },
+     "gym_id": {
+      "title": "Gym Id",
+      "type": "integer"
+     },
+     "gym_name": {
+      "title": "Gym Name",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "user_email": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "User Email"
+     },
+     "user_id": {
+      "title": "User Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "gym_id",
+     "gym_name",
+     "user_id",
+     "user_email",
+     "message",
+     "evidence_url",
+     "contact_phone",
+     "status",
+     "created_at"
+    ],
+    "title": "ClaimAdminOut",
+    "type": "object"
+   },
+   "ClaimIn": {
+    "properties": {
+     "contact_phone": {
+      "anyOf": [
+       {
+        "maxLength": 50,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Contact Phone"
+     },
+     "evidence_url": {
+      "anyOf": [
+       {
+        "format": "uri",
+        "maxLength": 2083,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Evidence Url"
+     },
+     "gym_id": {
+      "title": "Gym Id",
+      "type": "integer"
+     },
+     "message": {
+      "maxLength": 2000,
+      "minLength": 10,
+      "title": "Message",
+      "type": "string"
+     }
+    },
+    "required": [
+     "gym_id",
+     "message"
+    ],
+    "title": "ClaimIn",
+    "type": "object"
+   },
+   "ClaimOut": {
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "gym_id": {
+      "title": "Gym Id",
+      "type": "integer"
+     },
+     "gym_name": {
+      "title": "Gym Name",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "review_note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Review Note"
+     },
+     "status": {
+      "$ref": "#/components/schemas/ReviewStatus"
+     }
+    },
+    "required": [
+     "id",
+     "gym_id",
+     "gym_name",
+     "status",
+     "created_at",
+     "review_note"
+    ],
+    "title": "ClaimOut",
+    "type": "object"
+   },
+   "ClassCreate": {
+    "properties": {
+     "age_group": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/AgeGroup"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "booking_required": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Booking Required"
+     },
+     "capacity": {
+      "anyOf": [
+       {
+        "maximum": 500.0,
+        "minimum": 1.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Capacity"
+     },
+     "coach_name": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Coach Name"
+     },
+     "end_time": {
+      "format": "time",
+      "title": "End Time",
+      "type": "string"
+     },
+     "interval_weeks": {
+      "anyOf": [
+       {
+        "maximum": 4.0,
+        "minimum": 1.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Interval Weeks"
+     },
+     "languages": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Languages"
+     },
+     "level": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SkillLevel"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "location_id": {
+      "title": "Location Id",
+      "type": "integer"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "maxLength": 2000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     },
+     "sport_slug": {
+      "maxLength": 60,
+      "title": "Sport Slug",
+      "type": "string"
+     },
+     "start_time": {
+      "format": "time",
+      "title": "Start Time",
+      "type": "string"
+     },
+     "title": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+     },
+     "training_type": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TrainingType"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "trial": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TrialOption"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "valid_from": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Valid From"
+     },
+     "valid_until": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Valid Until"
+     },
+     "weekday": {
+      "maximum": 6.0,
+      "minimum": 0.0,
+      "title": "Weekday",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "location_id",
+     "sport_slug",
+     "title",
+     "weekday",
+     "start_time",
+     "end_time"
+    ],
+    "title": "ClassCreate",
+    "type": "object"
+   },
+   "ClassDetail": {
+    "properties": {
+     "age_group": {
+      "$ref": "#/components/schemas/AgeGroup"
+     },
+     "booking_required": {
+      "title": "Booking Required",
+      "type": "boolean"
+     },
+     "capacity": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Capacity"
+     },
+     "coach_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Coach Name"
+     },
+     "end_time": {
+      "format": "time",
+      "title": "End Time",
+      "type": "string"
+     },
+     "gym": {
+      "$ref": "#/components/schemas/GymRef"
+     },
+     "languages": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Languages",
+      "type": "array"
+     },
+     "last_verified_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Verified At"
+     },
+     "level": {
+      "$ref": "#/components/schemas/SkillLevel"
+     },
+     "location": {
+      "$ref": "#/components/schemas/LocationRef"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     },
+     "sport": {
+      "$ref": "#/components/schemas/SportRef"
+     },
+     "start_time": {
+      "format": "time",
+      "title": "Start Time",
+      "type": "string"
+     },
+     "template_id": {
+      "title": "Template Id",
+      "type": "integer"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "training_type": {
+      "$ref": "#/components/schemas/TrainingType"
+     },
+     "trial": {
+      "$ref": "#/components/schemas/TrialOption"
+     },
+     "upcoming": {
+      "items": {
+       "$ref": "#/components/schemas/OccurrenceOut"
+      },
+      "title": "Upcoming",
+      "type": "array"
+     },
+     "valid_from": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Valid From"
+     },
+     "valid_until": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Valid Until"
+     },
+     "verification_status": {
+      "$ref": "#/components/schemas/VerificationStatus"
+     },
+     "weekday": {
+      "title": "Weekday",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "template_id",
+     "title",
+     "sport",
+     "gym",
+     "location",
+     "level",
+     "age_group",
+     "training_type",
+     "languages",
+     "trial",
+     "booking_required",
+     "capacity",
+     "coach_name",
+     "verification_status",
+     "last_verified_at",
+     "weekday",
+     "start_time",
+     "end_time",
+     "valid_from",
+     "valid_until",
+     "notes",
+     "upcoming"
+    ],
+    "title": "ClassDetail",
+    "type": "object"
+   },
+   "ClassPatch": {
+    "properties": {
+     "age_group": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/AgeGroup"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "booking_required": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Booking Required"
+     },
+     "capacity": {
+      "anyOf": [
+       {
+        "maximum": 500.0,
+        "minimum": 1.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Capacity"
+     },
+     "coach_name": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Coach Name"
+     },
+     "end_time": {
+      "anyOf": [
+       {
+        "format": "time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "End Time"
+     },
+     "interval_weeks": {
+      "anyOf": [
+       {
+        "maximum": 4.0,
+        "minimum": 1.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Interval Weeks"
+     },
+     "languages": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Languages"
+     },
+     "level": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SkillLevel"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "location_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Location Id"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "maxLength": 2000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     },
+     "sport_slug": {
+      "anyOf": [
+       {
+        "maxLength": 60,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sport Slug"
+     },
+     "start_time": {
+      "anyOf": [
+       {
+        "format": "time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Start Time"
+     },
+     "title": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Title"
+     },
+     "training_type": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TrainingType"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "trial": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TrialOption"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "valid_from": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Valid From"
+     },
+     "valid_until": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Valid Until"
+     },
+     "weekday": {
+      "anyOf": [
+       {
+        "maximum": 6.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Weekday"
+     }
+    },
+    "title": "ClassPatch",
+    "type": "object"
+   },
+   "ClosureIn": {
+    "properties": {
+     "end_date": {
+      "format": "date",
+      "title": "End Date",
+      "type": "string"
+     },
+     "location_id": {
+      "title": "Location Id",
+      "type": "integer"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "maxLength": 300,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "start_date": {
+      "format": "date",
+      "title": "Start Date",
+      "type": "string"
+     }
+    },
+    "required": [
+     "location_id",
+     "start_date",
+     "end_date"
+    ],
+    "title": "ClosureIn",
+    "type": "object"
+   },
+   "ClosureOut": {
+    "properties": {
+     "end_date": {
+      "format": "date",
+      "title": "End Date",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "location_id": {
+      "title": "Location Id",
+      "type": "integer"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "start_date": {
+      "format": "date",
+      "title": "Start Date",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "location_id",
+     "start_date",
+     "end_date",
+     "reason"
+    ],
+    "title": "ClosureOut",
+    "type": "object"
+   },
+   "DistrictOut": {
+    "properties": {
+     "name_en": {
+      "title": "Name En",
+      "type": "string"
+     },
+     "name_hu": {
+      "title": "Name Hu",
+      "type": "string"
+     },
+     "number": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Number"
+     },
+     "slug": {
+      "title": "Slug",
+      "type": "string"
+     }
+    },
+    "required": [
+     "slug",
+     "number",
+     "name_hu",
+     "name_en"
+    ],
+    "title": "DistrictOut",
+    "type": "object"
+   },
+   "EstimateRequest": {
+    "properties": {
+     "destination": {
+      "$ref": "#/components/schemas/Point"
+     },
+     "origin": {
+      "$ref": "#/components/schemas/Point"
+     }
+    },
+    "required": [
+     "origin",
+     "destination"
+    ],
+    "title": "EstimateRequest",
+    "type": "object"
+   },
+   "EstimateResponse": {
+    "properties": {
+     "distance_km": {
+      "title": "Distance Km",
+      "type": "number"
+     },
+     "minutes": {
+      "title": "Minutes",
+      "type": "integer"
+     },
+     "mode": {
+      "title": "Mode",
+      "type": "string"
+     },
+     "provider": {
+      "title": "Provider",
+      "type": "string"
+     }
+    },
+    "required": [
+     "minutes",
+     "distance_km",
+     "mode",
+     "provider"
+    ],
+    "title": "EstimateResponse",
+    "type": "object"
+   },
+   "ExceptionIn": {
+    "properties": {
+     "date": {
+      "format": "date",
+      "title": "Date",
+      "type": "string"
+     },
+     "kind": {
+      "$ref": "#/components/schemas/ExceptionKind"
+     },
+     "new_coach_name": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "New Coach Name"
+     },
+     "new_end_time": {
+      "anyOf": [
+       {
+        "format": "time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "New End Time"
+     },
+     "new_start_time": {
+      "anyOf": [
+       {
+        "format": "time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "New Start Time"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "maxLength": 500,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     }
+    },
+    "required": [
+     "date",
+     "kind"
+    ],
+    "title": "ExceptionIn",
+    "type": "object"
+   },
+   "ExceptionKind": {
+    "enum": [
+     "cancelled",
+     "modified"
+    ],
+    "title": "ExceptionKind",
+    "type": "string"
+   },
+   "ExceptionOut": {
+    "properties": {
+     "date": {
+      "format": "date",
+      "title": "Date",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "kind": {
+      "$ref": "#/components/schemas/ExceptionKind"
+     },
+     "new_coach_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "New Coach Name"
+     },
+     "new_end_time": {
+      "anyOf": [
+       {
+        "format": "time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "New End Time"
+     },
+     "new_start_time": {
+      "anyOf": [
+       {
+        "format": "time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "New Start Time"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "template_id": {
+      "title": "Template Id",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "id",
+     "template_id",
+     "date",
+     "kind",
+     "new_start_time",
+     "new_end_time",
+     "new_coach_name",
+     "reason"
+    ],
+    "title": "ExceptionOut",
+    "type": "object"
+   },
+   "GymDetail": {
+    "properties": {
+     "classes": {
+      "items": {
+       "$ref": "#/components/schemas/WeeklyClassOut"
+      },
+      "title": "Classes",
+      "type": "array"
+     },
+     "description_en": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description En"
+     },
+     "description_hu": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description Hu"
+     },
+     "email": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Email"
+     },
+     "facebook": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Facebook"
+     },
+     "has_competition_team": {
+      "title": "Has Competition Team",
+      "type": "boolean"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "instagram": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Instagram"
+     },
+     "locations": {
+      "items": {
+       "$ref": "#/components/schemas/LocationOut"
+      },
+      "title": "Locations",
+      "type": "array"
+     },
+     "logo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Logo Url"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "phone": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phone"
+     },
+     "plans": {
+      "items": {
+       "$ref": "#/components/schemas/app__modules__gyms__schemas__PlanOut"
+      },
+      "title": "Plans",
+      "type": "array"
+     },
+     "slug": {
+      "title": "Slug",
+      "type": "string"
+     },
+     "sources": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Sources",
+      "type": "array"
+     },
+     "sports": {
+      "items": {
+       "$ref": "#/components/schemas/SportRef"
+      },
+      "title": "Sports",
+      "type": "array"
+     },
+     "website": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Website"
+     }
+    },
+    "required": [
+     "id",
+     "slug",
+     "name",
+     "website",
+     "logo_url",
+     "locations",
+     "sports",
+     "description_hu",
+     "description_en",
+     "email",
+     "phone",
+     "instagram",
+     "facebook",
+     "has_competition_team",
+     "plans",
+     "classes",
+     "sources"
+    ],
+    "title": "GymDetail",
+    "type": "object"
+   },
+   "GymEntry": {
+    "properties": {
+     "slug": {
+      "title": "Slug",
+      "type": "string"
+     },
+     "updated_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Updated At"
+     }
+    },
+    "required": [
+     "slug",
+     "updated_at"
+    ],
+    "title": "GymEntry",
+    "type": "object"
+   },
+   "GymMemberRole": {
+    "enum": [
+     "owner",
+     "manager"
+    ],
+    "title": "GymMemberRole",
+    "type": "string"
+   },
+   "GymPatch": {
+    "properties": {
+     "description_en": {
+      "anyOf": [
+       {
+        "maxLength": 5000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description En"
+     },
+     "description_hu": {
+      "anyOf": [
+       {
+        "maxLength": 5000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description Hu"
+     },
+     "email": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Email"
+     },
+     "facebook": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Facebook"
+     },
+     "has_competition_team": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Has Competition Team"
+     },
+     "instagram": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Instagram"
+     },
+     "phone": {
+      "anyOf": [
+       {
+        "maxLength": 50,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phone"
+     },
+     "website": {
+      "anyOf": [
+       {
+        "maxLength": 500,
+        "pattern": "^https?://",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Website"
+     }
+    },
+    "title": "GymPatch",
+    "type": "object"
+   },
+   "GymRef": {
+    "properties": {
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "slug": {
+      "title": "Slug",
+      "type": "string"
+     }
+    },
+    "required": [
+     "slug",
+     "name"
+    ],
+    "title": "GymRef",
+    "type": "object"
+   },
+   "GymResultOut": {
+    "properties": {
+     "alternatives": {
+      "items": {
+       "$ref": "#/components/schemas/SolutionOut"
+      },
+      "title": "Alternatives",
+      "type": "array"
+     },
+     "best": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SolutionOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "gym_slug": {
+      "title": "Gym Slug",
+      "type": "string"
+     },
+     "savings_vs_drop_in_huf": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Savings Vs Drop In Huf"
+     },
+     "sessions_per_month": {
+      "title": "Sessions Per Month",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "gym_slug",
+     "sessions_per_month",
+     "best",
+     "alternatives",
+     "savings_vs_drop_in_huf"
+    ],
+    "title": "GymResultOut",
+    "type": "object"
+   },
+   "GymSummary": {
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "locations": {
+      "items": {
+       "$ref": "#/components/schemas/LocationOut"
+      },
+      "title": "Locations",
+      "type": "array"
+     },
+     "logo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Logo Url"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "slug": {
+      "title": "Slug",
+      "type": "string"
+     },
+     "sports": {
+      "items": {
+       "$ref": "#/components/schemas/SportRef"
+      },
+      "title": "Sports",
+      "type": "array"
+     },
+     "website": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Website"
+     }
+    },
+    "required": [
+     "id",
+     "slug",
+     "name",
+     "website",
+     "logo_url",
+     "locations",
+     "sports"
+    ],
+    "title": "GymSummary",
+    "type": "object"
+   },
+   "GymUsage": {
+    "properties": {
+     "gym_slug": {
+      "title": "Gym Slug",
+      "type": "string"
+     },
+     "sessions_per_month": {
+      "maximum": 62.0,
+      "minimum": 0.0,
+      "title": "Sessions Per Month",
+      "type": "integer"
+     },
+     "sports": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Sports",
+      "type": "array"
+     }
+    },
+    "required": [
+     "gym_slug",
+     "sessions_per_month"
+    ],
+    "title": "GymUsage",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "ItemIn": {
+    "properties": {
+     "class_template_id": {
+      "title": "Class Template Id",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "class_template_id"
+    ],
+    "title": "ItemIn",
+    "type": "object"
+   },
+   "LandingPage": {
+    "properties": {
+     "classes": {
+      "title": "Classes",
+      "type": "integer"
+     },
+     "district": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "District"
+     },
+     "gyms": {
+      "title": "Gyms",
+      "type": "integer"
+     },
+     "sport": {
+      "title": "Sport",
+      "type": "string"
+     }
+    },
+    "required": [
+     "sport",
+     "district",
+     "classes",
+     "gyms"
+    ],
+    "title": "LandingPage",
+    "type": "object"
+   },
+   "LocationOut": {
+    "properties": {
+     "accepted_passes": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Accepted Passes",
+      "type": "array"
+     },
+     "address": {
+      "title": "Address",
+      "type": "string"
+     },
+     "amenities": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Amenities",
+      "type": "array"
+     },
+     "district": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/DistrictOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "facilities": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Facilities",
+      "type": "array"
+     },
+     "gear_rental": {
+      "title": "Gear Rental",
+      "type": "boolean"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "last_verified_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Verified At"
+     },
+     "latitude": {
+      "title": "Latitude",
+      "type": "number"
+     },
+     "longitude": {
+      "title": "Longitude",
+      "type": "number"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "postal_code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Postal Code"
+     },
+     "slug": {
+      "title": "Slug",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "slug",
+     "name",
+     "address",
+     "postal_code",
+     "district",
+     "latitude",
+     "longitude",
+     "facilities",
+     "amenities",
+     "gear_rental",
+     "accepted_passes",
+     "last_verified_at"
+    ],
+    "title": "LocationOut",
+    "type": "object"
+   },
+   "LocationRef": {
+    "properties": {
+     "address": {
+      "title": "Address",
+      "type": "string"
+     },
+     "district": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/DistrictOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "latitude": {
+      "title": "Latitude",
+      "type": "number"
+     },
+     "longitude": {
+      "title": "Longitude",
+      "type": "number"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "slug": {
+      "title": "Slug",
+      "type": "string"
+     }
+    },
+    "required": [
+     "slug",
+     "name",
+     "address",
+     "latitude",
+     "longitude",
+     "district"
+    ],
+    "title": "LocationRef",
+    "type": "object"
+   },
+   "MapPoint": {
+    "properties": {
+     "address": {
+      "title": "Address",
+      "type": "string"
+     },
+     "gym_name": {
+      "title": "Gym Name",
+      "type": "string"
+     },
+     "gym_slug": {
+      "title": "Gym Slug",
+      "type": "string"
+     },
+     "latitude": {
+      "title": "Latitude",
+      "type": "number"
+     },
+     "location_id": {
+      "title": "Location Id",
+      "type": "integer"
+     },
+     "location_name": {
+      "title": "Location Name",
+      "type": "string"
+     },
+     "longitude": {
+      "title": "Longitude",
+      "type": "number"
+     },
+     "sports": {
+      "items": {
+       "$ref": "#/components/schemas/SportRef"
+      },
+      "title": "Sports",
+      "type": "array"
+     }
+    },
+    "required": [
+     "location_id",
+     "gym_slug",
+     "gym_name",
+     "location_name",
+     "address",
+     "latitude",
+     "longitude",
+     "sports"
+    ],
+    "title": "MapPoint",
+    "type": "object"
+   },
+   "MeOut": {
+    "properties": {
+     "display_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Display Name"
+     },
+     "email": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Email"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "locale": {
+      "enum": [
+       "hu",
+       "en"
+      ],
+      "title": "Locale",
+      "type": "string"
+     },
+     "memberships": {
+      "items": {
+       "$ref": "#/components/schemas/MembershipOut"
+      },
+      "title": "Memberships",
+      "type": "array"
+     },
+     "role": {
+      "$ref": "#/components/schemas/UserRole"
+     }
+    },
+    "required": [
+     "id",
+     "email",
+     "display_name",
+     "role",
+     "locale",
+     "memberships"
+    ],
+    "title": "MeOut",
+    "type": "object"
+   },
+   "MeUpdate": {
+    "properties": {
+     "display_name": {
+      "anyOf": [
+       {
+        "maxLength": 120,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Display Name"
+     },
+     "locale": {
+      "anyOf": [
+       {
+        "pattern": "^(hu|en)$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Locale"
+     }
+    },
+    "title": "MeUpdate",
+    "type": "object"
+   },
+   "MembershipOut": {
+    "properties": {
+     "gym_id": {
+      "title": "Gym Id",
+      "type": "integer"
+     },
+     "gym_name": {
+      "title": "Gym Name",
+      "type": "string"
+     },
+     "gym_slug": {
+      "title": "Gym Slug",
+      "type": "string"
+     },
+     "role": {
+      "$ref": "#/components/schemas/GymMemberRole"
+     }
+    },
+    "required": [
+     "gym_id",
+     "gym_slug",
+     "gym_name",
+     "role"
+    ],
+    "title": "MembershipOut",
+    "type": "object"
+   },
+   "MembershipPlanIn": {
+    "properties": {
+     "is_student": {
+      "default": false,
+      "title": "Is Student",
+      "type": "boolean"
+     },
+     "kind": {
+      "$ref": "#/components/schemas/PlanKind"
+     },
+     "name": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "price_huf": {
+      "anyOf": [
+       {
+        "maximum": 1000000.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Price Huf"
+     },
+     "sessions": {
+      "anyOf": [
+       {
+        "maximum": 200.0,
+        "minimum": 1.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sessions"
+     },
+     "sport_slugs": {
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Sport Slugs",
+      "type": "array"
+     },
+     "validity_days": {
+      "anyOf": [
+       {
+        "maximum": 400.0,
+        "minimum": 1.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Validity Days"
+     }
+    },
+    "required": [
+     "name",
+     "kind",
+     "price_huf"
+    ],
+    "title": "MembershipPlanIn",
+    "type": "object"
+   },
+   "MembershipRequest": {
+    "properties": {
+     "student": {
+      "default": false,
+      "title": "Student",
+      "type": "boolean"
+     },
+     "usage": {
+      "items": {
+       "$ref": "#/components/schemas/GymUsage"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Usage",
+      "type": "array"
+     }
+    },
+    "required": [
+     "usage"
+    ],
+    "title": "MembershipRequest",
+    "type": "object"
+   },
+   "MembershipResponse": {
+    "properties": {
+     "gyms": {
+      "items": {
+       "$ref": "#/components/schemas/GymResultOut"
+      },
+      "title": "Gyms",
+      "type": "array"
+     },
+     "total_huf": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Total Huf"
+     }
+    },
+    "required": [
+     "total_huf",
+     "gyms"
+    ],
+    "title": "MembershipResponse",
+    "type": "object"
+   },
+   "NotificationList": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/NotificationOut"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "unread": {
+      "title": "Unread",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "unread",
+     "items"
+    ],
+    "title": "NotificationList",
+    "type": "object"
+   },
+   "NotificationOut": {
+    "properties": {
+     "body": {
+      "title": "Body",
+      "type": "string"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "read_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Read At"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Url"
+     }
+    },
+    "required": [
+     "id",
+     "kind",
+     "title",
+     "body",
+     "url",
+     "created_at",
+     "read_at"
+    ],
+    "title": "NotificationOut",
+    "type": "object"
+   },
+   "OccurrenceOut": {
+    "properties": {
+     "age_group": {
+      "$ref": "#/components/schemas/AgeGroup"
+     },
+     "booking_required": {
+      "title": "Booking Required",
+      "type": "boolean"
+     },
+     "capacity": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Capacity"
+     },
+     "coach_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Coach Name"
+     },
+     "date": {
+      "format": "date",
+      "title": "Date",
+      "type": "string"
+     },
+     "drop_in_price_huf": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Drop In Price Huf"
+     },
+     "end_time": {
+      "format": "time",
+      "title": "End Time",
+      "type": "string"
+     },
+     "gym": {
+      "$ref": "#/components/schemas/GymRef"
+     },
+     "languages": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Languages",
+      "type": "array"
+     },
+     "last_verified_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Verified At"
+     },
+     "level": {
+      "$ref": "#/components/schemas/SkillLevel"
+     },
+     "location": {
+      "$ref": "#/components/schemas/LocationRef"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "original_start_time": {
+      "anyOf": [
+       {
+        "format": "time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Original Start Time"
+     },
+     "sport": {
+      "$ref": "#/components/schemas/SportRef"
+     },
+     "start_time": {
+      "format": "time",
+      "title": "Start Time",
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "scheduled",
+       "modified",
+       "cancelled"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "template_id": {
+      "title": "Template Id",
+      "type": "integer"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "training_type": {
+      "$ref": "#/components/schemas/TrainingType"
+     },
+     "travel": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TravelOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "trial": {
+      "$ref": "#/components/schemas/TrialOption"
+     },
+     "verification_status": {
+      "$ref": "#/components/schemas/VerificationStatus"
+     }
+    },
+    "required": [
+     "template_id",
+     "title",
+     "sport",
+     "gym",
+     "location",
+     "level",
+     "age_group",
+     "training_type",
+     "languages",
+     "trial",
+     "booking_required",
+     "capacity",
+     "coach_name",
+     "verification_status",
+     "last_verified_at",
+     "date",
+     "start_time",
+     "end_time",
+     "status",
+     "note",
+     "original_start_time",
+     "travel",
+     "drop_in_price_huf"
+    ],
+    "title": "OccurrenceOut",
+    "type": "object"
+   },
+   "OptimizeRequest": {
+    "properties": {
+     "busy": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/BusyIn"
+      },
+      "title": "Busy",
+      "type": "array"
+     },
+     "levels": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/SkillLevel"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Levels"
+     },
+     "max_monthly_cost_huf": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Monthly Cost Huf"
+     },
+     "max_per_day": {
+      "default": 2,
+      "maximum": 3.0,
+      "minimum": 1.0,
+      "title": "Max Per Day",
+      "type": "integer"
+     },
+     "max_travel_minutes": {
+      "anyOf": [
+       {
+        "maximum": 180.0,
+        "minimum": 1.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Travel Minutes"
+     },
+     "min_rest_days": {
+      "default": 1,
+      "maximum": 6.0,
+      "minimum": 0.0,
+      "title": "Min Rest Days",
+      "type": "integer"
+     },
+     "origin_lat": {
+      "anyOf": [
+       {
+        "maximum": 90.0,
+        "minimum": -90.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Origin Lat"
+     },
+     "origin_lng": {
+      "anyOf": [
+       {
+        "maximum": 180.0,
+        "minimum": -180.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Origin Lng"
+     },
+     "preferred_gyms": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Preferred Gyms",
+      "type": "array"
+     },
+     "sessions_per_week": {
+      "maximum": 14.0,
+      "minimum": 1.0,
+      "title": "Sessions Per Week",
+      "type": "integer"
+     },
+     "sports": {
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Sports",
+      "type": "array"
+     },
+     "student": {
+      "default": false,
+      "title": "Student",
+      "type": "boolean"
+     },
+     "variants": {
+      "default": [
+       "best_match",
+       "cheapest",
+       "least_travel"
+      ],
+      "items": {
+       "type": "string"
+      },
+      "title": "Variants",
+      "type": "array"
+     }
+    },
+    "required": [
+     "sports",
+     "sessions_per_week"
+    ],
+    "title": "OptimizeRequest",
+    "type": "object"
+   },
+   "OwnerClassOut": {
+    "properties": {
+     "age_group": {
+      "$ref": "#/components/schemas/AgeGroup"
+     },
+     "booking_required": {
+      "title": "Booking Required",
+      "type": "boolean"
+     },
+     "capacity": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Capacity"
+     },
+     "coach_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Coach Name"
+     },
+     "end_time": {
+      "format": "time",
+      "title": "End Time",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "interval_weeks": {
+      "title": "Interval Weeks",
+      "type": "integer"
+     },
+     "is_active": {
+      "title": "Is Active",
+      "type": "boolean"
+     },
+     "languages": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Languages",
+      "type": "array"
+     },
+     "last_verified_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Verified At"
+     },
+     "level": {
+      "$ref": "#/components/schemas/SkillLevel"
+     },
+     "location_id": {
+      "title": "Location Id",
+      "type": "integer"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     },
+     "sport_slug": {
+      "title": "Sport Slug",
+      "type": "string"
+     },
+     "start_time": {
+      "format": "time",
+      "title": "Start Time",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "training_type": {
+      "$ref": "#/components/schemas/TrainingType"
+     },
+     "trial": {
+      "$ref": "#/components/schemas/TrialOption"
+     },
+     "valid_from": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Valid From"
+     },
+     "valid_until": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Valid Until"
+     },
+     "verification_status": {
+      "$ref": "#/components/schemas/VerificationStatus"
+     },
+     "weekday": {
+      "title": "Weekday",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "id",
+     "location_id",
+     "sport_slug",
+     "title",
+     "coach_name",
+     "weekday",
+     "start_time",
+     "end_time",
+     "interval_weeks",
+     "valid_from",
+     "valid_until",
+     "level",
+     "age_group",
+     "training_type",
+     "languages",
+     "booking_required",
+     "trial",
+     "capacity",
+     "notes",
+     "verification_status",
+     "last_verified_at",
+     "is_active"
+    ],
+    "title": "OwnerClassOut",
+    "type": "object"
+   },
+   "OwnerGymOut": {
+    "properties": {
+     "classes": {
+      "items": {
+       "$ref": "#/components/schemas/OwnerClassOut"
+      },
+      "title": "Classes",
+      "type": "array"
+     },
+     "closures": {
+      "items": {
+       "$ref": "#/components/schemas/ClosureOut"
+      },
+      "title": "Closures",
+      "type": "array"
+     },
+     "description_en": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description En"
+     },
+     "description_hu": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description Hu"
+     },
+     "email": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Email"
+     },
+     "exceptions": {
+      "items": {
+       "$ref": "#/components/schemas/ExceptionOut"
+      },
+      "title": "Exceptions",
+      "type": "array"
+     },
+     "facebook": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Facebook"
+     },
+     "has_competition_team": {
+      "title": "Has Competition Team",
+      "type": "boolean"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "instagram": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Instagram"
+     },
+     "locations": {
+      "items": {
+       "$ref": "#/components/schemas/LocationOut"
+      },
+      "title": "Locations",
+      "type": "array"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "open_reports": {
+      "title": "Open Reports",
+      "type": "integer"
+     },
+     "pending_changes": {
+      "title": "Pending Changes",
+      "type": "integer"
+     },
+     "phone": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phone"
+     },
+     "plans": {
+      "items": {
+       "$ref": "#/components/schemas/app__modules__gyms__schemas__PlanOut"
+      },
+      "title": "Plans",
+      "type": "array"
+     },
+     "slug": {
+      "title": "Slug",
+      "type": "string"
+     },
+     "stats": {
+      "$ref": "#/components/schemas/OwnerStats"
+     },
+     "website": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Website"
+     }
+    },
+    "required": [
+     "id",
+     "slug",
+     "name",
+     "description_hu",
+     "description_en",
+     "website",
+     "email",
+     "phone",
+     "instagram",
+     "facebook",
+     "has_competition_team",
+     "locations",
+     "classes",
+     "exceptions",
+     "closures",
+     "plans",
+     "pending_changes",
+     "open_reports",
+     "stats"
+    ],
+    "title": "OwnerGymOut",
+    "type": "object"
+   },
+   "OwnerGymSummary": {
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "role": {
+      "title": "Role",
+      "type": "string"
+     },
+     "slug": {
+      "title": "Slug",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "slug",
+     "name",
+     "role"
+    ],
+    "title": "OwnerGymSummary",
+    "type": "object"
+   },
+   "OwnerStats": {
+    "properties": {
+     "needs_attention": {
+      "title": "Needs Attention",
+      "type": "integer"
+     },
+     "weekly_classes": {
+      "title": "Weekly Classes",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "weekly_classes",
+     "needs_attention"
+    ],
+    "title": "OwnerStats",
+    "type": "object"
+   },
+   "PlanIn": {
+    "properties": {
+     "name": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "title": "PlanIn",
+    "type": "object"
+   },
+   "PlanItemOut": {
+    "properties": {
+     "age_group": {
+      "$ref": "#/components/schemas/AgeGroup"
+     },
+     "booking_required": {
+      "title": "Booking Required",
+      "type": "boolean"
+     },
+     "capacity": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Capacity"
+     },
+     "coach_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Coach Name"
+     },
+     "end_time": {
+      "title": "End Time",
+      "type": "string"
+     },
+     "gym": {
+      "$ref": "#/components/schemas/GymRef"
+     },
+     "is_active": {
+      "title": "Is Active",
+      "type": "boolean"
+     },
+     "item_id": {
+      "title": "Item Id",
+      "type": "integer"
+     },
+     "languages": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Languages",
+      "type": "array"
+     },
+     "last_verified_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Verified At"
+     },
+     "level": {
+      "$ref": "#/components/schemas/SkillLevel"
+     },
+     "location": {
+      "$ref": "#/components/schemas/LocationRef"
+     },
+     "sport": {
+      "$ref": "#/components/schemas/SportRef"
+     },
+     "start_time": {
+      "title": "Start Time",
+      "type": "string"
+     },
+     "template_id": {
+      "title": "Template Id",
+      "type": "integer"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "training_type": {
+      "$ref": "#/components/schemas/TrainingType"
+     },
+     "trial": {
+      "$ref": "#/components/schemas/TrialOption"
+     },
+     "verification_status": {
+      "$ref": "#/components/schemas/VerificationStatus"
+     },
+     "weekday": {
+      "title": "Weekday",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "template_id",
+     "title",
+     "sport",
+     "gym",
+     "location",
+     "level",
+     "age_group",
+     "training_type",
+     "languages",
+     "trial",
+     "booking_required",
+     "capacity",
+     "coach_name",
+     "verification_status",
+     "last_verified_at",
+     "item_id",
+     "weekday",
+     "start_time",
+     "end_time",
+     "is_active"
+    ],
+    "title": "PlanItemOut",
+    "type": "object"
+   },
+   "PlanKind": {
+    "enum": [
+     "drop_in",
+     "pass",
+     "unlimited"
+    ],
+    "title": "PlanKind",
+    "type": "string"
+   },
+   "PlannedOut": {
+    "properties": {
+     "end_time": {
+      "format": "time",
+      "title": "End Time",
+      "type": "string"
+     },
+     "gym_name": {
+      "title": "Gym Name",
+      "type": "string"
+     },
+     "gym_slug": {
+      "title": "Gym Slug",
+      "type": "string"
+     },
+     "sport_slug": {
+      "title": "Sport Slug",
+      "type": "string"
+     },
+     "start_time": {
+      "format": "time",
+      "title": "Start Time",
+      "type": "string"
+     },
+     "template_id": {
+      "title": "Template Id",
+      "type": "integer"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "weekday": {
+      "title": "Weekday",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "template_id",
+     "title",
+     "sport_slug",
+     "gym_slug",
+     "gym_name",
+     "weekday",
+     "start_time",
+     "end_time"
+    ],
+    "title": "PlannedOut",
+    "type": "object"
+   },
+   "Point": {
+    "properties": {
+     "lat": {
+      "maximum": 90.0,
+      "minimum": -90.0,
+      "title": "Lat",
+      "type": "number"
+     },
+     "lng": {
+      "maximum": 180.0,
+      "minimum": -180.0,
+      "title": "Lng",
+      "type": "number"
+     }
+    },
+    "required": [
+     "lat",
+     "lng"
+    ],
+    "title": "Point",
+    "type": "object"
+   },
+   "PreviewIn": {
+    "properties": {
+     "config": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Config"
+     },
+     "content_base64": {
+      "anyOf": [
+       {
+        "maxLength": 7000000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Content Base64"
+     }
+    },
+    "title": "PreviewIn",
+    "type": "object"
+   },
+   "PurchaseOut": {
+    "properties": {
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "plan_id": {
+      "title": "Plan Id",
+      "type": "integer"
+     },
+     "quantity": {
+      "title": "Quantity",
+      "type": "integer"
+     },
+     "total_huf": {
+      "title": "Total Huf",
+      "type": "string"
+     },
+     "unit_price_huf": {
+      "title": "Unit Price Huf",
+      "type": "string"
+     }
+    },
+    "required": [
+     "plan_id",
+     "name",
+     "quantity",
+     "unit_price_huf",
+     "total_huf"
+    ],
+    "title": "PurchaseOut",
+    "type": "object"
+   },
+   "ReportIn": {
+    "properties": {
+     "category": {
+      "enum": [
+       "wrong_time",
+       "cancelled",
+       "closed",
+       "wrong_price",
+       "other"
+      ],
+      "title": "Category",
+      "type": "string"
+     },
+     "class_template_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Class Template Id"
+     },
+     "contact_email": {
+      "anyOf": [
+       {
+        "format": "email",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Contact Email"
+     },
+     "gym_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gym Id"
+     },
+     "message": {
+      "maxLength": 2000,
+      "minLength": 5,
+      "title": "Message",
+      "type": "string"
+     }
+    },
+    "required": [
+     "category",
+     "message"
+    ],
+    "title": "ReportIn",
+    "type": "object"
+   },
+   "ReportResolve": {
+    "properties": {
+     "mark_uncertain": {
+      "default": false,
+      "title": "Mark Uncertain",
+      "type": "boolean"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "maxLength": 2000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "status": {
+      "enum": [
+       "resolved",
+       "dismissed"
+      ],
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status"
+    ],
+    "title": "ReportResolve",
+    "type": "object"
+   },
+   "ReviewIn": {
+    "properties": {
+     "note": {
+      "anyOf": [
+       {
+        "maxLength": 2000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     }
+    },
+    "title": "ReviewIn",
+    "type": "object"
+   },
+   "ReviewStatus": {
+    "enum": [
+     "pending",
+     "approved",
+     "rejected"
+    ],
+    "title": "ReviewStatus",
+    "type": "string"
+   },
+   "RoleIn": {
+    "properties": {
+     "role": {
+      "$ref": "#/components/schemas/UserRole"
+     }
+    },
+    "required": [
+     "role"
+    ],
+    "title": "RoleIn",
+    "type": "object"
+   },
+   "SearchResponse": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/OccurrenceOut"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "total": {
+      "title": "Total",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "total",
+     "items"
+    ],
+    "title": "SearchResponse",
+    "type": "object"
+   },
+   "SeoIndex": {
+    "properties": {
+     "gyms": {
+      "items": {
+       "$ref": "#/components/schemas/GymEntry"
+      },
+      "title": "Gyms",
+      "type": "array"
+     },
+     "landing_pages": {
+      "items": {
+       "$ref": "#/components/schemas/LandingPage"
+      },
+      "title": "Landing Pages",
+      "type": "array"
+     },
+     "sports": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Sports",
+      "type": "array"
+     }
+    },
+    "required": [
+     "landing_pages",
+     "gyms",
+     "sports"
+    ],
+    "title": "SeoIndex",
+    "type": "object"
+   },
+   "SettingsIn": {
+    "properties": {
+     "email_enabled": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Email Enabled"
+     },
+     "owner_reminders": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Owner Reminders"
+     },
+     "push_enabled": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Push Enabled"
+     }
+    },
+    "title": "SettingsIn",
+    "type": "object"
+   },
+   "SettingsOut": {
+    "properties": {
+     "email_enabled": {
+      "title": "Email Enabled",
+      "type": "boolean"
+     },
+     "owner_reminders": {
+      "title": "Owner Reminders",
+      "type": "boolean"
+     },
+     "push_available": {
+      "default": false,
+      "title": "Push Available",
+      "type": "boolean"
+     },
+     "push_devices": {
+      "default": 0,
+      "title": "Push Devices",
+      "type": "integer"
+     },
+     "push_enabled": {
+      "title": "Push Enabled",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "email_enabled",
+     "push_enabled",
+     "owner_reminders"
+    ],
+    "title": "SettingsOut",
+    "type": "object"
+   },
+   "SkillLevel": {
+    "enum": [
+     "all",
+     "beginner",
+     "intermediate",
+     "advanced",
+     "competitor"
+    ],
+    "title": "SkillLevel",
+    "type": "string"
+   },
+   "SolutionOut": {
+    "properties": {
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "purchases": {
+      "items": {
+       "$ref": "#/components/schemas/PurchaseOut"
+      },
+      "title": "Purchases",
+      "type": "array"
+     },
+     "total_huf": {
+      "title": "Total Huf",
+      "type": "string"
+     }
+    },
+    "required": [
+     "label",
+     "total_huf",
+     "purchases"
+    ],
+    "title": "SolutionOut",
+    "type": "object"
+   },
+   "SourceIn": {
+    "properties": {
+     "adapter": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Adapter"
+     },
+     "config": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Config"
+     },
+     "gym_id": {
+      "title": "Gym Id",
+      "type": "integer"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "maxLength": 4000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     },
+     "url": {
+      "anyOf": [
+       {
+        "maxLength": 1000,
+        "pattern": "^https?://",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Url"
+     }
+    },
+    "required": [
+     "gym_id"
+    ],
+    "title": "SourceIn",
+    "type": "object"
+   },
+   "SourceOut": {
+    "properties": {
+     "adapter": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Adapter"
+     },
+     "config": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Config"
+     },
+     "gym_id": {
+      "title": "Gym Id",
+      "type": "integer"
+     },
+     "gym_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gym Name"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "is_active": {
+      "title": "Is Active",
+      "type": "boolean"
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "last_fetched_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Fetched At"
+     },
+     "last_report": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Report"
+     },
+     "last_status": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Status"
+     },
+     "last_success_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Success At"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     },
+     "url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Url"
+     },
+     "usage_permitted": {
+      "title": "Usage Permitted",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "id",
+     "gym_id",
+     "kind",
+     "url",
+     "adapter",
+     "config",
+     "notes",
+     "usage_permitted",
+     "is_active",
+     "last_fetched_at",
+     "last_success_at",
+     "last_status",
+     "last_report"
+    ],
+    "title": "SourceOut",
+    "type": "object"
+   },
+   "SourcePatch": {
+    "properties": {
+     "adapter": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Adapter"
+     },
+     "config": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Config"
+     },
+     "is_active": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Is Active"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "maxLength": 4000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     },
+     "url": {
+      "anyOf": [
+       {
+        "maxLength": 1000,
+        "pattern": "^https?://",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Url"
+     },
+     "usage_permitted": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Usage Permitted"
+     }
+    },
+    "title": "SourcePatch",
+    "type": "object"
+   },
+   "SportCategoryOut": {
+    "properties": {
+     "name_en": {
+      "title": "Name En",
+      "type": "string"
+     },
+     "name_hu": {
+      "title": "Name Hu",
+      "type": "string"
+     },
+     "slug": {
+      "title": "Slug",
+      "type": "string"
+     },
+     "sports": {
+      "items": {
+       "$ref": "#/components/schemas/SportOut"
+      },
+      "title": "Sports",
+      "type": "array"
+     }
+    },
+    "required": [
+     "slug",
+     "name_hu",
+     "name_en",
+     "sports"
+    ],
+    "title": "SportCategoryOut",
+    "type": "object"
+   },
+   "SportOut": {
+    "properties": {
+     "aliases": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Aliases",
+      "type": "array"
+     },
+     "category_slug": {
+      "title": "Category Slug",
+      "type": "string"
+     },
+     "color": {
+      "title": "Color",
+      "type": "string"
+     },
+     "description_en": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description En"
+     },
+     "description_hu": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description Hu"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "name_en": {
+      "title": "Name En",
+      "type": "string"
+     },
+     "name_hu": {
+      "title": "Name Hu",
+      "type": "string"
+     },
+     "parent_slug": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parent Slug"
+     },
+     "slug": {
+      "title": "Slug",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "slug",
+     "name_hu",
+     "name_en",
+     "color",
+     "category_slug"
+    ],
+    "title": "SportOut",
+    "type": "object"
+   },
+   "SportRef": {
+    "properties": {
+     "color": {
+      "title": "Color",
+      "type": "string"
+     },
+     "name_en": {
+      "title": "Name En",
+      "type": "string"
+     },
+     "name_hu": {
+      "title": "Name Hu",
+      "type": "string"
+     },
+     "slug": {
+      "title": "Slug",
+      "type": "string"
+     }
+    },
+    "required": [
+     "slug",
+     "name_hu",
+     "name_en",
+     "color"
+    ],
+    "title": "SportRef",
+    "type": "object"
+   },
+   "SubscriptionIn": {
+    "properties": {
+     "endpoint": {
+      "maxLength": 1000,
+      "pattern": "^https://",
+      "title": "Endpoint",
+      "type": "string"
+     },
+     "keys": {
+      "$ref": "#/components/schemas/SubscriptionKeys"
+     }
+    },
+    "required": [
+     "endpoint",
+     "keys"
+    ],
+    "title": "SubscriptionIn",
+    "type": "object"
+   },
+   "SubscriptionKeys": {
+    "properties": {
+     "auth": {
+      "maxLength": 100,
+      "title": "Auth",
+      "type": "string"
+     },
+     "p256dh": {
+      "maxLength": 200,
+      "title": "P256Dh",
+      "type": "string"
+     }
+    },
+    "required": [
+     "p256dh",
+     "auth"
+    ],
+    "title": "SubscriptionKeys",
+    "type": "object"
+   },
+   "TrainingType": {
+    "enum": [
+     "technique",
+     "sparring",
+     "conditioning",
+     "open_mat",
+     "mixed"
+    ],
+    "title": "TrainingType",
+    "type": "string"
+   },
+   "TravelOut": {
+    "properties": {
+     "distance_km": {
+      "title": "Distance Km",
+      "type": "number"
+     },
+     "minutes": {
+      "title": "Minutes",
+      "type": "integer"
+     },
+     "mode": {
+      "enum": [
+       "walk",
+       "transit"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "provider": {
+      "enum": [
+       "heuristic",
+       "otp"
+      ],
+      "title": "Provider",
+      "type": "string"
+     }
+    },
+    "required": [
+     "minutes",
+     "distance_km",
+     "mode",
+     "provider"
+    ],
+    "title": "TravelOut",
+    "type": "object"
+   },
+   "TrialOption": {
+    "enum": [
+     "none",
+     "free",
+     "paid",
+     "unknown"
+    ],
+    "title": "TrialOption",
+    "type": "string"
+   },
+   "Unsubscribe": {
+    "properties": {
+     "endpoint": {
+      "title": "Endpoint",
+      "type": "string"
+     }
+    },
+    "required": [
+     "endpoint"
+    ],
+    "title": "Unsubscribe",
+    "type": "object"
+   },
+   "UserOut": {
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "display_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Display Name"
+     },
+     "email": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Email"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "role": {
+      "title": "Role",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "email",
+     "display_name",
+     "role",
+     "created_at"
+    ],
+    "title": "UserOut",
+    "type": "object"
+   },
+   "UserRole": {
+    "description": "Global role. Gym ownership is NOT a global role – see GymMember.",
+    "enum": [
+     "user",
+     "moderator",
+     "admin"
+    ],
+    "title": "UserRole",
+    "type": "string"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   },
+   "VariantOut": {
+    "properties": {
+     "classes": {
+      "items": {
+       "$ref": "#/components/schemas/PlannedOut"
+      },
+      "title": "Classes",
+      "type": "array"
+     },
+     "monthly_cost_huf": {
+      "title": "Monthly Cost Huf",
+      "type": "string"
+     },
+     "sessions": {
+      "title": "Sessions",
+      "type": "integer"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "variant": {
+      "enum": [
+       "best_match",
+       "cheapest",
+       "least_travel"
+      ],
+      "title": "Variant",
+      "type": "string"
+     },
+     "weekly_travel_minutes": {
+      "title": "Weekly Travel Minutes",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "variant",
+     "status",
+     "monthly_cost_huf",
+     "weekly_travel_minutes",
+     "sessions",
+     "classes"
+    ],
+    "title": "VariantOut",
+    "type": "object"
+   },
+   "VerificationStatus": {
+    "description": "Ordered from most to least trustworthy (see docs/architecture/data-quality.md).",
+    "enum": [
+     "owner_confirmed",
+     "source_verified",
+     "needs_refresh",
+     "uncertain"
+    ],
+    "title": "VerificationStatus",
+    "type": "string"
+   },
+   "WeeklyClassOut": {
+    "properties": {
+     "coach_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Coach Name"
+     },
+     "end_time": {
+      "format": "time",
+      "title": "End Time",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "languages": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Languages",
+      "type": "array"
+     },
+     "level": {
+      "$ref": "#/components/schemas/SkillLevel"
+     },
+     "location_slug": {
+      "title": "Location Slug",
+      "type": "string"
+     },
+     "sport": {
+      "$ref": "#/components/schemas/SportRef"
+     },
+     "start_time": {
+      "format": "time",
+      "title": "Start Time",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "training_type": {
+      "$ref": "#/components/schemas/TrainingType"
+     },
+     "verification_status": {
+      "$ref": "#/components/schemas/VerificationStatus"
+     },
+     "weekday": {
+      "title": "Weekday",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "id",
+     "title",
+     "sport",
+     "location_slug",
+     "weekday",
+     "start_time",
+     "end_time",
+     "level",
+     "training_type",
+     "languages",
+     "coach_name",
+     "verification_status"
+    ],
+    "title": "WeeklyClassOut",
+    "type": "object"
+   },
+   "WeeklyDay": {
+    "properties": {
+     "date": {
+      "format": "date",
+      "title": "Date",
+      "type": "string"
+     },
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/OccurrenceOut"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "weekday": {
+      "title": "Weekday",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "weekday",
+     "date",
+     "items"
+    ],
+    "title": "WeeklyDay",
+    "type": "object"
+   },
+   "WeeklyResponse": {
+    "properties": {
+     "days": {
+      "items": {
+       "$ref": "#/components/schemas/WeeklyDay"
+      },
+      "title": "Days",
+      "type": "array"
+     },
+     "week_start": {
+      "format": "date",
+      "title": "Week Start",
+      "type": "string"
+     }
+    },
+    "required": [
+     "week_start",
+     "days"
+    ],
+    "title": "WeeklyResponse",
+    "type": "object"
+   },
+   "app__modules__admin__router__ReportOut": {
+    "properties": {
+     "category": {
+      "title": "Category",
+      "type": "string"
+     },
+     "class_template_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Class Template Id"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "gym_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gym Id"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     },
+     "resolution_note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Resolution Note"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "gym_id",
+     "class_template_id",
+     "category",
+     "message",
+     "status",
+     "resolution_note",
+     "created_at"
+    ],
+    "title": "ReportOut",
+    "type": "object"
+   },
+   "app__modules__gyms__schemas__PlanOut": {
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "is_student": {
+      "title": "Is Student",
+      "type": "boolean"
+     },
+     "kind": {
+      "$ref": "#/components/schemas/PlanKind"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "price_huf": {
+      "title": "Price Huf",
+      "type": "string"
+     },
+     "sessions": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sessions"
+     },
+     "sport_slugs": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Sport Slugs",
+      "type": "array"
+     },
+     "validity_days": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Validity Days"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "kind",
+     "price_huf",
+     "sessions",
+     "validity_days",
+     "is_student",
+     "sport_slugs"
+    ],
+    "title": "PlanOut",
+    "type": "object"
+   },
+   "app__modules__planner__router__PlanOut": {
+    "properties": {
+     "calendar_url": {
+      "title": "Calendar Url",
+      "type": "string"
+     },
+     "conflicts": {
+      "items": {
+       "maxItems": 2,
+       "minItems": 2,
+       "prefixItems": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "integer"
+        }
+       ],
+       "type": "array"
+      },
+      "title": "Conflicts",
+      "type": "array"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/PlanItemOut"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "rest_days": {
+      "title": "Rest Days",
+      "type": "integer"
+     },
+     "sessions": {
+      "title": "Sessions",
+      "type": "integer"
+     },
+     "weekly_minutes": {
+      "title": "Weekly Minutes",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "calendar_url",
+     "items",
+     "conflicts",
+     "weekly_minutes",
+     "sessions",
+     "rest_days"
+    ],
+    "title": "PlanOut",
+    "type": "object"
+   },
+   "app__modules__quality__router__ReportOut": {
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "status"
+    ],
+    "title": "ReportOut",
+    "type": "object"
+   }
+  },
+  "securitySchemes": {
+   "HTTPBearer": {
+    "scheme": "bearer",
+    "type": "http"
+   }
+  }
+ },
+ "info": {
+  "description": "Budapest combat sports schedule – search, planning and data quality.",
+  "title": "FightFinder API",
+  "version": "0.1.0"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/api/v1/admin/audit-logs": {
+   "get": {
+    "operationId": "audit_logs_api_v1_admin_audit_logs_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "action",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 60,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Action"
+      }
+     },
+     {
+      "in": "query",
+      "name": "since",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Since"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 100,
+       "maximum": 500,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/AuditOut"
+         },
+         "title": "Response Audit Logs Api V1 Admin Audit Logs Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Audit Logs",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/api/v1/admin/change-requests": {
+   "get": {
+    "operationId": "list_change_requests_api_v1_admin_change_requests_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "default": "pending",
+       "enum": [
+        "pending",
+        "approved",
+        "rejected"
+       ],
+       "title": "Status",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ChangeRequestOut"
+         },
+         "title": "Response List Change Requests Api V1 Admin Change Requests Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Change Requests",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/api/v1/admin/change-requests/{cr_id}/approve": {
+   "post": {
+    "operationId": "approve_change_api_v1_admin_change_requests__cr_id__approve_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "cr_id",
+      "required": true,
+      "schema": {
+       "title": "Cr Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/ReviewIn"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Body"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ChangeRequestOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Approve Change",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/api/v1/admin/change-requests/{cr_id}/reject": {
+   "post": {
+    "operationId": "reject_change_api_v1_admin_change_requests__cr_id__reject_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "cr_id",
+      "required": true,
+      "schema": {
+       "title": "Cr Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/ReviewIn"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Body"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ChangeRequestOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Reject Change",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/api/v1/admin/claims": {
+   "get": {
+    "operationId": "list_claims_api_v1_admin_claims_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "default": "pending",
+       "enum": [
+        "pending",
+        "approved",
+        "rejected"
+       ],
+       "title": "Status",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ClaimAdminOut"
+         },
+         "title": "Response List Claims Api V1 Admin Claims Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Claims",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/api/v1/admin/claims/{claim_id}/approve": {
+   "post": {
+    "operationId": "approve_claim_api_v1_admin_claims__claim_id__approve_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "claim_id",
+      "required": true,
+      "schema": {
+       "title": "Claim Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/ReviewIn"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Body"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Approve Claim",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/api/v1/admin/claims/{claim_id}/reject": {
+   "post": {
+    "operationId": "reject_claim_api_v1_admin_claims__claim_id__reject_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "claim_id",
+      "required": true,
+      "schema": {
+       "title": "Claim Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/ReviewIn"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Body"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Reject Claim",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/api/v1/admin/gyms/{gym_id}/members/{user_id}": {
+   "delete": {
+    "operationId": "revoke_member_api_v1_admin_gyms__gym_id__members__user_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gym_id",
+      "required": true,
+      "schema": {
+       "title": "Gym Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "title": "User Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Revoke Member",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/api/v1/admin/reports": {
+   "get": {
+    "operationId": "list_reports_api_v1_admin_reports_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "default": "open",
+       "enum": [
+        "open",
+        "resolved",
+        "dismissed"
+       ],
+       "title": "Status",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/app__modules__admin__router__ReportOut"
+         },
+         "title": "Response List Reports Api V1 Admin Reports Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Reports",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/api/v1/admin/reports/{report_id}": {
+   "post": {
+    "operationId": "resolve_report_api_v1_admin_reports__report_id__post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "report_id",
+      "required": true,
+      "schema": {
+       "title": "Report Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReportResolve"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/app__modules__admin__router__ReportOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Resolve Report",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/api/v1/admin/source-adapters": {
+   "get": {
+    "description": "Code adapters and the data-defined parser formats an admin can choose from.",
+    "operationId": "source_adapters_api_v1_admin_source_adapters_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Source Adapters",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/api/v1/admin/sources": {
+   "get": {
+    "operationId": "list_sources_api_v1_admin_sources_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/SourceOut"
+         },
+         "title": "Response List Sources Api V1 Admin Sources Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Sources",
+    "tags": [
+     "admin"
+    ]
+   },
+   "post": {
+    "operationId": "create_source_api_v1_admin_sources_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SourceIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SourceOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Create Source",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/api/v1/admin/sources/{source_id}": {
+   "patch": {
+    "operationId": "update_source_api_v1_admin_sources__source_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "source_id",
+      "required": true,
+      "schema": {
+       "title": "Source Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SourcePatch"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SourceOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Update Source",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/api/v1/admin/sources/{source_id}/preview": {
+   "post": {
+    "operationId": "preview_source_api_v1_admin_sources__source_id__preview_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "source_id",
+      "required": true,
+      "schema": {
+       "title": "Source Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PreviewIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Preview Source",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/api/v1/admin/sources/{source_id}/run": {
+   "post": {
+    "description": "Manual trigger (normally Celery Beat).",
+    "operationId": "run_source_now_api_v1_admin_sources__source_id__run_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "source_id",
+      "required": true,
+      "schema": {
+       "title": "Source Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Run Source Now",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/api/v1/admin/stats": {
+   "get": {
+    "operationId": "stats_api_v1_admin_stats_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Stats",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/api/v1/admin/users": {
+   "get": {
+    "operationId": "list_users_api_v1_admin_users_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "q",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 100,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Q"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/UserOut"
+         },
+         "title": "Response List Users Api V1 Admin Users Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Users",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/api/v1/admin/users/{user_id}/role": {
+   "patch": {
+    "operationId": "set_role_api_v1_admin_users__user_id__role_patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "title": "User Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RoleIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UserOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Set Role",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/api/v1/classes": {
+   "get": {
+    "operationId": "search_classes_api_v1_classes_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 500,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "minimum": 0,
+       "title": "Offset",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Sport slugs or names, comma separated",
+      "in": "query",
+      "name": "sports",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Sport slugs or names, comma separated",
+       "title": "Sports"
+      }
+     },
+     {
+      "description": "Weekday names (en/hu), comma separated",
+      "in": "query",
+      "name": "day",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Weekday names (en/hu), comma separated",
+       "title": "Day"
+      }
+     },
+     {
+      "in": "query",
+      "name": "date_from",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Date From"
+      }
+     },
+     {
+      "in": "query",
+      "name": "date_to",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Date To"
+      }
+     },
+     {
+      "in": "query",
+      "name": "start_after",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "time",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Start After"
+      }
+     },
+     {
+      "in": "query",
+      "name": "end_before",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "time",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "End Before"
+      }
+     },
+     {
+      "in": "query",
+      "name": "level",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "items": {
+          "$ref": "#/components/schemas/SkillLevel"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Level"
+      }
+     },
+     {
+      "in": "query",
+      "name": "training_type",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "items": {
+          "$ref": "#/components/schemas/TrainingType"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Training Type"
+      }
+     },
+     {
+      "in": "query",
+      "name": "age_group",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/AgeGroup"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Age Group"
+      }
+     },
+     {
+      "in": "query",
+      "name": "district",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "District"
+      }
+     },
+     {
+      "in": "query",
+      "name": "gym",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Gym"
+      }
+     },
+     {
+      "in": "query",
+      "name": "language",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 5,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Language"
+      }
+     },
+     {
+      "in": "query",
+      "name": "trial",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Trial"
+      }
+     },
+     {
+      "in": "query",
+      "name": "free_trial",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Free Trial"
+      }
+     },
+     {
+      "in": "query",
+      "name": "gear_rental",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Gear Rental"
+      }
+     },
+     {
+      "in": "query",
+      "name": "accepted_pass",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 40,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Accepted Pass"
+      }
+     },
+     {
+      "in": "query",
+      "name": "verified_only",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Verified Only",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "query",
+      "name": "include_cancelled",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Include Cancelled",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lat",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 90,
+         "minimum": -90,
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Lat"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lng",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 180,
+         "minimum": -180,
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Lng"
+      }
+     },
+     {
+      "in": "query",
+      "name": "max_travel_minutes",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 240,
+         "minimum": 1,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Max Travel Minutes"
+      }
+     },
+     {
+      "in": "query",
+      "name": "max_price",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "minimum": 0.0,
+         "type": "number"
+        },
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Max Price"
+      }
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "default": "start",
+       "pattern": "^(start|travel|price)$",
+       "title": "Sort",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SearchResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Search Classes",
+    "tags": [
+     "schedules"
+    ]
+   }
+  },
+  "/api/v1/classes/{template_id}": {
+   "get": {
+    "operationId": "get_class_api_v1_classes__template_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "template_id",
+      "required": true,
+      "schema": {
+       "title": "Template Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ClassDetail"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Class",
+    "tags": [
+     "schedules"
+    ]
+   }
+  },
+  "/api/v1/districts": {
+   "get": {
+    "operationId": "list_districts_api_v1_districts_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/DistrictOut"
+         },
+         "title": "Response List Districts Api V1 Districts Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List Districts",
+    "tags": [
+     "geography"
+    ]
+   }
+  },
+  "/api/v1/gym-claims": {
+   "post": {
+    "operationId": "create_claim_api_v1_gym_claims_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ClaimIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ClaimOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Create Claim",
+    "tags": [
+     "account"
+    ]
+   }
+  },
+  "/api/v1/gyms": {
+   "get": {
+    "operationId": "list_gyms_api_v1_gyms_get",
+    "parameters": [
+     {
+      "description": "Name search",
+      "in": "query",
+      "name": "q",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 100,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Name search",
+       "title": "Q"
+      }
+     },
+     {
+      "in": "query",
+      "name": "sport",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sport"
+      }
+     },
+     {
+      "in": "query",
+      "name": "district",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "District"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/GymSummary"
+         },
+         "title": "Response List Gyms Api V1 Gyms Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Gyms",
+    "tags": [
+     "gyms"
+    ]
+   }
+  },
+  "/api/v1/gyms/{slug}": {
+   "get": {
+    "operationId": "get_gym_api_v1_gyms__slug__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "slug",
+      "required": true,
+      "schema": {
+       "title": "Slug",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GymDetail"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Gym",
+    "tags": [
+     "gyms"
+    ]
+   }
+  },
+  "/api/v1/map/gyms": {
+   "get": {
+    "operationId": "map_points_api_v1_map_gyms_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "sport",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sport"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/MapPoint"
+         },
+         "title": "Response Map Points Api V1 Map Gyms Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Map Points",
+    "tags": [
+     "gyms"
+    ]
+   }
+  },
+  "/api/v1/me": {
+   "delete": {
+    "description": "GDPR erasure of FightFinder data (plans, memberships, claims). Audit entries keep\nonly a null actor. The Supabase Auth account itself is deleted by the frontend via\nSupabase, or by an admin with the service key.",
+    "operationId": "delete_me_api_v1_me_delete",
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Delete Me",
+    "tags": [
+     "account"
+    ]
+   },
+   "get": {
+    "operationId": "me_api_v1_me_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MeOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Me",
+    "tags": [
+     "account"
+    ]
+   },
+   "patch": {
+    "operationId": "update_me_api_v1_me_patch",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MeUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MeOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Update Me",
+    "tags": [
+     "account"
+    ]
+   }
+  },
+  "/api/v1/me/claims": {
+   "get": {
+    "operationId": "my_claims_api_v1_me_claims_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ClaimOut"
+         },
+         "title": "Response My Claims Api V1 Me Claims Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "My Claims",
+    "tags": [
+     "account"
+    ]
+   }
+  },
+  "/api/v1/me/export": {
+   "get": {
+    "description": "GDPR data export (JSON).",
+    "operationId": "export_me_api_v1_me_export_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Export Me",
+    "tags": [
+     "account"
+    ]
+   }
+  },
+  "/api/v1/me/notification-settings": {
+   "get": {
+    "operationId": "get_settings__api_v1_me_notification_settings_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SettingsOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Get Settings ",
+    "tags": [
+     "notifications"
+    ]
+   },
+   "put": {
+    "operationId": "put_settings_api_v1_me_notification_settings_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SettingsIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SettingsOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Put Settings",
+    "tags": [
+     "notifications"
+    ]
+   }
+  },
+  "/api/v1/me/notifications": {
+   "get": {
+    "operationId": "list_notifications_api_v1_me_notifications_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 30,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NotificationList"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Notifications",
+    "tags": [
+     "notifications"
+    ]
+   }
+  },
+  "/api/v1/me/notifications/read-all": {
+   "post": {
+    "operationId": "mark_all_read_api_v1_me_notifications_read_all_post",
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Mark All Read",
+    "tags": [
+     "notifications"
+    ]
+   }
+  },
+  "/api/v1/me/notifications/{notification_id}/read": {
+   "post": {
+    "operationId": "mark_read_api_v1_me_notifications__notification_id__read_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "notification_id",
+      "required": true,
+      "schema": {
+       "title": "Notification Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Mark Read",
+    "tags": [
+     "notifications"
+    ]
+   }
+  },
+  "/api/v1/me/plans": {
+   "get": {
+    "operationId": "list_plans_api_v1_me_plans_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/app__modules__planner__router__PlanOut"
+         },
+         "title": "Response List Plans Api V1 Me Plans Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Plans",
+    "tags": [
+     "personal-plans"
+    ]
+   },
+   "post": {
+    "operationId": "create_plan_api_v1_me_plans_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PlanIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/app__modules__planner__router__PlanOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Create Plan",
+    "tags": [
+     "personal-plans"
+    ]
+   }
+  },
+  "/api/v1/me/plans/{plan_id}": {
+   "delete": {
+    "operationId": "delete_plan_api_v1_me_plans__plan_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "plan_id",
+      "required": true,
+      "schema": {
+       "title": "Plan Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Delete Plan",
+    "tags": [
+     "personal-plans"
+    ]
+   },
+   "patch": {
+    "operationId": "rename_plan_api_v1_me_plans__plan_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "plan_id",
+      "required": true,
+      "schema": {
+       "title": "Plan Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PlanIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/app__modules__planner__router__PlanOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Rename Plan",
+    "tags": [
+     "personal-plans"
+    ]
+   }
+  },
+  "/api/v1/me/plans/{plan_id}/calendar-token": {
+   "post": {
+    "description": "Revoke the old subscription URL (e.g. if it was shared by mistake).",
+    "operationId": "rotate_calendar_token_api_v1_me_plans__plan_id__calendar_token_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "plan_id",
+      "required": true,
+      "schema": {
+       "title": "Plan Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/app__modules__planner__router__PlanOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Rotate Calendar Token",
+    "tags": [
+     "personal-plans"
+    ]
+   }
+  },
+  "/api/v1/me/plans/{plan_id}/items": {
+   "post": {
+    "operationId": "add_item_api_v1_me_plans__plan_id__items_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "plan_id",
+      "required": true,
+      "schema": {
+       "title": "Plan Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ItemIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/app__modules__planner__router__PlanOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Add Item",
+    "tags": [
+     "personal-plans"
+    ]
+   }
+  },
+  "/api/v1/me/plans/{plan_id}/items/{item_id}": {
+   "delete": {
+    "operationId": "remove_item_api_v1_me_plans__plan_id__items__item_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "plan_id",
+      "required": true,
+      "schema": {
+       "title": "Plan Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/app__modules__planner__router__PlanOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Remove Item",
+    "tags": [
+     "personal-plans"
+    ]
+   }
+  },
+  "/api/v1/me/push-subscriptions": {
+   "post": {
+    "operationId": "subscribe_api_v1_me_push_subscriptions_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SubscriptionIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Subscribe",
+    "tags": [
+     "notifications"
+    ]
+   }
+  },
+  "/api/v1/me/push-subscriptions/remove": {
+   "post": {
+    "operationId": "unsubscribe_api_v1_me_push_subscriptions_remove_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Unsubscribe"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Unsubscribe",
+    "tags": [
+     "notifications"
+    ]
+   }
+  },
+  "/api/v1/memberships/optimize": {
+   "post": {
+    "operationId": "optimize_api_v1_memberships_optimize_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MembershipRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MembershipResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Optimize",
+    "tags": [
+     "pricing"
+    ]
+   }
+  },
+  "/api/v1/owner/classes/{class_id}": {
+   "delete": {
+    "description": "Soft delete: history, saved plans and audit references stay intact.",
+    "operationId": "deactivate_class_api_v1_owner_classes__class_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "class_id",
+      "required": true,
+      "schema": {
+       "title": "Class Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Deactivate Class",
+    "tags": [
+     "owner"
+    ]
+   },
+   "patch": {
+    "operationId": "update_class_api_v1_owner_classes__class_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "class_id",
+      "required": true,
+      "schema": {
+       "title": "Class Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ClassPatch"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OwnerClassOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Update Class",
+    "tags": [
+     "owner"
+    ]
+   }
+  },
+  "/api/v1/owner/classes/{class_id}/confirm": {
+   "post": {
+    "description": "'Still correct' – one click to re-verify a class without editing it.",
+    "operationId": "confirm_class_api_v1_owner_classes__class_id__confirm_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "class_id",
+      "required": true,
+      "schema": {
+       "title": "Class Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OwnerClassOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Confirm Class",
+    "tags": [
+     "owner"
+    ]
+   }
+  },
+  "/api/v1/owner/classes/{class_id}/exceptions": {
+   "post": {
+    "operationId": "add_exception_api_v1_owner_classes__class_id__exceptions_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "class_id",
+      "required": true,
+      "schema": {
+       "title": "Class Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExceptionIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ExceptionOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Add Exception",
+    "tags": [
+     "owner"
+    ]
+   }
+  },
+  "/api/v1/owner/closures/{closure_id}": {
+   "delete": {
+    "operationId": "delete_closure_api_v1_owner_closures__closure_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "closure_id",
+      "required": true,
+      "schema": {
+       "title": "Closure Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Delete Closure",
+    "tags": [
+     "owner"
+    ]
+   }
+  },
+  "/api/v1/owner/exceptions/{exception_id}": {
+   "delete": {
+    "operationId": "delete_exception_api_v1_owner_exceptions__exception_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "exception_id",
+      "required": true,
+      "schema": {
+       "title": "Exception Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Delete Exception",
+    "tags": [
+     "owner"
+    ]
+   }
+  },
+  "/api/v1/owner/gyms": {
+   "get": {
+    "operationId": "my_gyms_api_v1_owner_gyms_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/OwnerGymSummary"
+         },
+         "title": "Response My Gyms Api V1 Owner Gyms Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "My Gyms",
+    "tags": [
+     "owner"
+    ]
+   }
+  },
+  "/api/v1/owner/gyms/{gym_id}": {
+   "get": {
+    "operationId": "gym_dashboard_api_v1_owner_gyms__gym_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gym_id",
+      "required": true,
+      "schema": {
+       "title": "Gym Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OwnerGymOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Gym Dashboard",
+    "tags": [
+     "owner"
+    ]
+   },
+   "patch": {
+    "operationId": "update_gym_api_v1_owner_gyms__gym_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gym_id",
+      "required": true,
+      "schema": {
+       "title": "Gym Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GymPatch"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OwnerGymOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Update Gym",
+    "tags": [
+     "owner"
+    ]
+   }
+  },
+  "/api/v1/owner/gyms/{gym_id}/classes": {
+   "post": {
+    "operationId": "create_class_api_v1_owner_gyms__gym_id__classes_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gym_id",
+      "required": true,
+      "schema": {
+       "title": "Gym Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ClassCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OwnerClassOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Create Class",
+    "tags": [
+     "owner"
+    ]
+   }
+  },
+  "/api/v1/owner/gyms/{gym_id}/closures": {
+   "post": {
+    "operationId": "add_closure_api_v1_owner_gyms__gym_id__closures_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gym_id",
+      "required": true,
+      "schema": {
+       "title": "Gym Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ClosureIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ClosureOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Add Closure",
+    "tags": [
+     "owner"
+    ]
+   }
+  },
+  "/api/v1/owner/gyms/{gym_id}/confirm-all": {
+   "post": {
+    "operationId": "confirm_all_api_v1_owner_gyms__gym_id__confirm_all_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gym_id",
+      "required": true,
+      "schema": {
+       "title": "Gym Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OwnerGymOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Confirm All",
+    "tags": [
+     "owner"
+    ]
+   }
+  },
+  "/api/v1/owner/gyms/{gym_id}/plans": {
+   "post": {
+    "operationId": "add_plan_api_v1_owner_gyms__gym_id__plans_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "gym_id",
+      "required": true,
+      "schema": {
+       "title": "Gym Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MembershipPlanIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/app__modules__gyms__schemas__PlanOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Add Plan",
+    "tags": [
+     "owner"
+    ]
+   }
+  },
+  "/api/v1/owner/plans/{plan_id}": {
+   "delete": {
+    "operationId": "delete_plan_api_v1_owner_plans__plan_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "plan_id",
+      "required": true,
+      "schema": {
+       "title": "Plan Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Delete Plan",
+    "tags": [
+     "owner"
+    ]
+   },
+   "put": {
+    "operationId": "update_plan_api_v1_owner_plans__plan_id__put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "plan_id",
+      "required": true,
+      "schema": {
+       "title": "Plan Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MembershipPlanIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/app__modules__gyms__schemas__PlanOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Update Plan",
+    "tags": [
+     "owner"
+    ]
+   }
+  },
+  "/api/v1/plans/optimize": {
+   "post": {
+    "operationId": "optimize_api_v1_plans_optimize_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OptimizeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/VariantOut"
+         },
+         "title": "Response Optimize Api V1 Plans Optimize Post",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Optimize",
+    "tags": [
+     "planner"
+    ]
+   }
+  },
+  "/api/v1/push/public-key": {
+   "get": {
+    "operationId": "push_public_key_api_v1_push_public_key_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Push Public Key",
+    "tags": [
+     "notifications"
+    ]
+   }
+  },
+  "/api/v1/reports": {
+   "post": {
+    "operationId": "create_report_api_v1_reports_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReportIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/app__modules__quality__router__ReportOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Report",
+    "tags": [
+     "data-quality"
+    ]
+   }
+  },
+  "/api/v1/routing/estimate": {
+   "post": {
+    "operationId": "estimate_api_v1_routing_estimate_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EstimateRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EstimateResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Estimate",
+    "tags": [
+     "routing"
+    ]
+   }
+  },
+  "/api/v1/schedules/weekly": {
+   "get": {
+    "operationId": "weekly_api_v1_schedules_weekly_get",
+    "parameters": [
+     {
+      "description": "Any date in the week; defaults to this week",
+      "in": "query",
+      "name": "week_start",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Any date in the week; defaults to this week",
+       "title": "Week Start"
+      }
+     },
+     {
+      "description": "Sport slugs or names, comma separated",
+      "in": "query",
+      "name": "sports",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Sport slugs or names, comma separated",
+       "title": "Sports"
+      }
+     },
+     {
+      "description": "Weekday names (en/hu), comma separated",
+      "in": "query",
+      "name": "day",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Weekday names (en/hu), comma separated",
+       "title": "Day"
+      }
+     },
+     {
+      "in": "query",
+      "name": "date_from",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Date From"
+      }
+     },
+     {
+      "in": "query",
+      "name": "date_to",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Date To"
+      }
+     },
+     {
+      "in": "query",
+      "name": "start_after",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "time",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Start After"
+      }
+     },
+     {
+      "in": "query",
+      "name": "end_before",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "time",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "End Before"
+      }
+     },
+     {
+      "in": "query",
+      "name": "level",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "items": {
+          "$ref": "#/components/schemas/SkillLevel"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Level"
+      }
+     },
+     {
+      "in": "query",
+      "name": "training_type",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "items": {
+          "$ref": "#/components/schemas/TrainingType"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Training Type"
+      }
+     },
+     {
+      "in": "query",
+      "name": "age_group",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/AgeGroup"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Age Group"
+      }
+     },
+     {
+      "in": "query",
+      "name": "district",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "District"
+      }
+     },
+     {
+      "in": "query",
+      "name": "gym",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Gym"
+      }
+     },
+     {
+      "in": "query",
+      "name": "language",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 5,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Language"
+      }
+     },
+     {
+      "in": "query",
+      "name": "trial",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Trial"
+      }
+     },
+     {
+      "in": "query",
+      "name": "free_trial",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Free Trial"
+      }
+     },
+     {
+      "in": "query",
+      "name": "gear_rental",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Gear Rental"
+      }
+     },
+     {
+      "in": "query",
+      "name": "accepted_pass",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 40,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Accepted Pass"
+      }
+     },
+     {
+      "in": "query",
+      "name": "verified_only",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Verified Only",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "query",
+      "name": "include_cancelled",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Include Cancelled",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lat",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 90,
+         "minimum": -90,
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Lat"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lng",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 180,
+         "minimum": -180,
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Lng"
+      }
+     },
+     {
+      "in": "query",
+      "name": "max_travel_minutes",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 240,
+         "minimum": 1,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Max Travel Minutes"
+      }
+     },
+     {
+      "in": "query",
+      "name": "max_price",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "minimum": 0.0,
+         "type": "number"
+        },
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Max Price"
+      }
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "default": "start",
+       "pattern": "^(start|travel|price)$",
+       "title": "Sort",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WeeklyResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Weekly",
+    "tags": [
+     "schedules"
+    ]
+   }
+  },
+  "/api/v1/seo/index": {
+   "get": {
+    "operationId": "seo_index_api_v1_seo_index_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SeoIndex"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Seo Index",
+    "tags": [
+     "seo"
+    ]
+   }
+  },
+  "/api/v1/sports": {
+   "get": {
+    "operationId": "list_sports_api_v1_sports_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/SportCategoryOut"
+         },
+         "title": "Response List Sports Api V1 Sports Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List Sports",
+    "tags": [
+     "sports"
+    ]
+   }
+  },
+  "/api/v1/sports/resolve": {
+   "get": {
+    "description": "Resolve free text / synonyms ('thai box') to the canonical sport.",
+    "operationId": "resolve_api_v1_sports_resolve_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "q",
+      "required": true,
+      "schema": {
+       "maxLength": 80,
+       "minLength": 1,
+       "title": "Q",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SportOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Resolve",
+    "tags": [
+     "sports"
+    ]
+   }
+  },
+  "/api/v1/sports/{slug}": {
+   "get": {
+    "operationId": "get_sport_api_v1_sports__slug__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "slug",
+      "required": true,
+      "schema": {
+       "title": "Slug",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SportOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Sport",
+    "tags": [
+     "sports"
+    ]
+   }
+  },
+  "/healthz": {
+   "get": {
+    "operationId": "health_healthz_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Health",
+    "tags": [
+     "ops"
+    ]
+   }
+  }
+ }
+}

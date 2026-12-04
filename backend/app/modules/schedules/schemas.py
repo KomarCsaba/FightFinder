@@ -1,6 +1,8 @@
 from datetime import date, datetime, time
 from decimal import Decimal
+from typing import Literal
 
+from app.core.enums import AgeGroup, SkillLevel, TrainingType, TrialOption, VerificationStatus
 from app.core.schemas import ApiModel
 from app.modules.geography.router import DistrictOut
 from app.modules.sports.schemas import SportRef
@@ -23,8 +25,8 @@ class LocationRef(ApiModel):
 class TravelOut(ApiModel):
     minutes: int
     distance_km: float
-    mode: str
-    provider: str
+    mode: Literal["walk", "transit"]
+    provider: Literal["heuristic", "otp"]
 
 
 class ClassInfo(ApiModel):
@@ -33,15 +35,15 @@ class ClassInfo(ApiModel):
     sport: SportRef
     gym: GymRef
     location: LocationRef
-    level: str
-    age_group: str
-    training_type: str
+    level: SkillLevel
+    age_group: AgeGroup
+    training_type: TrainingType
     languages: list[str]
-    trial: str
+    trial: TrialOption
     booking_required: bool
     capacity: int | None
     coach_name: str | None
-    verification_status: str
+    verification_status: VerificationStatus
     last_verified_at: datetime | None
 
 
@@ -49,7 +51,7 @@ class OccurrenceOut(ClassInfo):
     date: date
     start_time: time
     end_time: time
-    status: str
+    status: Literal["scheduled", "modified", "cancelled"]
     note: str | None
     original_start_time: time | None
     travel: TravelOut | None

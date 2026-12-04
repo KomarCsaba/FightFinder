@@ -1,6 +1,7 @@
 from datetime import datetime, time
 from decimal import Decimal
 
+from app.core.enums import PlanKind, SkillLevel, TrainingType, VerificationStatus
 from app.core.schemas import ApiModel
 from app.modules.geography.router import DistrictOut
 from app.modules.sports.schemas import SportRef
@@ -35,7 +36,7 @@ class GymSummary(ApiModel):
 class PlanOut(ApiModel):
     id: int
     name: str
-    kind: str
+    kind: PlanKind
     price_huf: Decimal
     sessions: int | None
     validity_days: int | None
@@ -51,11 +52,11 @@ class WeeklyClassOut(ApiModel):
     weekday: int
     start_time: time
     end_time: time
-    level: str
-    training_type: str
+    level: SkillLevel
+    training_type: TrainingType
     languages: list[str]
     coach_name: str | None
-    verification_status: str
+    verification_status: VerificationStatus
 
 
 class GymDetail(GymSummary):

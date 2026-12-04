@@ -16,9 +16,9 @@ export interface SportRef {
 export interface Sport extends SportRef {
   id: number;
   category_slug: string;
-  parent_slug: string | null;
-  description_hu: string | null;
-  description_en: string | null;
+  parent_slug?: string | null;
+  description_hu?: string | null;
+  description_en?: string | null;
   aliases: string[];
 }
 

@@ -3,6 +3,7 @@ Celery job + GET /optimization-jobs/{id} once the candidate set grows city-wide.
 
 from datetime import time
 from decimal import Decimal
+from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field, model_validator
@@ -68,7 +69,7 @@ class PlannedOut(BaseModel):
 
 
 class VariantOut(BaseModel):
-    variant: str
+    variant: Literal["best_match", "cheapest", "least_travel"]
     status: str
     monthly_cost_huf: Decimal
     weekly_travel_minutes: int

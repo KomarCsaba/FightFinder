@@ -1,11 +1,12 @@
 from datetime import datetime
+from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field, HttpUrl
 from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
-from app.core.enums import ReviewStatus
+from app.core.enums import GymMemberRole, ReviewStatus, UserRole
 from app.core.schemas import ApiModel
 from app.database.session import get_db
 from app.modules.auth.deps import audit, current_user
@@ -19,15 +20,15 @@ class MembershipOut(ApiModel):
     gym_id: int
     gym_slug: str
     gym_name: str
-    role: str
+    role: GymMemberRole
 
 
 class MeOut(ApiModel):
     id: str
     email: str | None
     display_name: str | None
-    role: str
-    locale: str
+    role: UserRole
+    locale: Literal["hu", "en"]
     memberships: list[MembershipOut]
 
 
@@ -47,7 +48,7 @@ class ClaimOut(ApiModel):
     id: int
     gym_id: int
     gym_name: str
-    status: str
+    status: ReviewStatus
     created_at: datetime
     review_note: str | None
 

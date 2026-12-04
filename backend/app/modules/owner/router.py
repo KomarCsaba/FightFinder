@@ -34,6 +34,7 @@ from app.modules.owner.schemas import (
     MembershipPlanIn,
     OwnerClassOut,
     OwnerGymOut,
+    OwnerStats,
 )
 from app.modules.pricing.models import MembershipPlan
 from app.modules.quality.models import ChangeRequest, DataReport
@@ -169,14 +170,14 @@ def gym_dashboard(gym_id: int, user: User = Depends(current_user), db: Session =
                 "has_competition_team",
             )
         },
-        locations=[LocationOut.model_validate(loc).model_dump(mode="json") for loc in locations],
+        locations=[LocationOut.model_validate(loc) for loc in locations],
         classes=[_class_out(c) for c in classes],
         exceptions=[ExceptionOut.model_validate(e) for e in exceptions],
         closures=[ClosureOut.model_validate(c) for c in closures],
-        plans=[PlanOut.model_validate(p).model_dump(mode="json") for p in plans],
+        plans=[PlanOut.model_validate(p) for p in plans],
         pending_changes=pending or 0,
         open_reports=reports or 0,
-        stats={"weekly_classes": len(active), "needs_attention": len(stale)},
+        stats=OwnerStats(weekly_classes=len(active), needs_attention=len(stale)),
     )
 
 

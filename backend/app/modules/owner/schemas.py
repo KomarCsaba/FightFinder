@@ -3,8 +3,17 @@ from decimal import Decimal
 
 from pydantic import BaseModel, Field, model_validator
 
-from app.core.enums import AgeGroup, ExceptionKind, PlanKind, SkillLevel, TrainingType, TrialOption
+from app.core.enums import (
+    AgeGroup,
+    ExceptionKind,
+    PlanKind,
+    SkillLevel,
+    TrainingType,
+    TrialOption,
+    VerificationStatus,
+)
 from app.core.schemas import ApiModel
+from app.modules.gyms.schemas import LocationOut, PlanOut
 
 LANG = r"^[a-z]{2}$"
 
@@ -67,15 +76,15 @@ class OwnerClassOut(ApiModel):
     interval_weeks: int
     valid_from: date | None
     valid_until: date | None
-    level: str
-    age_group: str
-    training_type: str
+    level: SkillLevel
+    age_group: AgeGroup
+    training_type: TrainingType
     languages: list[str]
     booking_required: bool
-    trial: str
+    trial: TrialOption
     capacity: int | None
     notes: str | None
-    verification_status: str
+    verification_status: VerificationStatus
     last_verified_at: datetime | None
     is_active: bool
 
@@ -103,7 +112,7 @@ class ExceptionOut(ApiModel):
     id: int
     template_id: int
     date: date
-    kind: str
+    kind: ExceptionKind
     new_start_time: time | None
     new_end_time: time | None
     new_coach_name: str | None
@@ -162,6 +171,11 @@ class GymPatch(BaseModel):
     has_competition_team: bool | None = None
 
 
+class OwnerStats(BaseModel):
+    weekly_classes: int
+    needs_attention: int
+
+
 class OwnerGymOut(ApiModel):
     id: int
     slug: str
@@ -174,11 +188,11 @@ class OwnerGymOut(ApiModel):
     instagram: str | None
     facebook: str | None
     has_competition_team: bool
-    locations: list[dict]
+    locations: list[LocationOut]
     classes: list[OwnerClassOut]
     exceptions: list[ExceptionOut]
     closures: list[ClosureOut]
-    plans: list[dict]
+    plans: list[PlanOut]
     pending_changes: int
     open_reports: int
-    stats: dict
+    stats: OwnerStats

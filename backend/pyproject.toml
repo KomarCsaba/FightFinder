@@ -5,6 +5,8 @@ description = "FightFinder – Budapest combat sports schedule API"
 requires-python = ">=3.12"
 dependencies = [
   "fastapi>=0.115,<1",
+  # 1.46 changed get_logger() in a way FastAPI's built-in telemetry does not support yet
+  "opentelemetry-api<1.46",
   "uvicorn[standard]>=0.30",
   "sqlalchemy>=2.0,<3",
   "alembic>=1.13",

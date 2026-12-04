@@ -2,7 +2,9 @@ import type { MetadataRoute } from "next";
 import { api } from "@/lib/api";
 
 const LOCALES = ["hu", "en"] as const;
-export const revalidate = 3600;
+// Rendered per request (the API call itself is cached for an hour): at build time the
+// API is usually not reachable, and a sitemap baked then would stay empty.
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const site = (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");

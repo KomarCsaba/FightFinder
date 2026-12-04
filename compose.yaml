@@ -22,6 +22,10 @@ services:
     environment:
       FF_DATABASE_URL: postgresql+psycopg://fightfinder:${POSTGRES_PASSWORD:-fightfinder}@db:5432/fightfinder
       FF_CORS_ORIGINS: '["http://localhost:3000"]'
+      FF_JWT_SECRET: ${FF_JWT_SECRET:-}
+      FF_JWT_JWKS_URL: ${FF_JWT_JWKS_URL:-}
+      FF_ADMIN_EMAILS: ${FF_ADMIN_EMAILS:-[]}
+      FF_PUBLIC_API_URL: ${SITE_URL:-http://localhost:3000}
     depends_on:
       db:
         condition: service_healthy
@@ -29,7 +33,11 @@ services:
       - "8000:8000"
 
   web:
-    build: ./frontend
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:-}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY:-}
     environment:
       API_URL: http://api:8000
       SITE_URL: ${SITE_URL:-http://localhost:3000}

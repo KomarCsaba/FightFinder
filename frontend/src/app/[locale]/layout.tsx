@@ -4,6 +4,7 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { MobileNav, SiteHeader } from "@/components/site-header";
+import { AuthProvider } from "@/lib/auth/provider";
 import "../globals.css";
 
 // Pages render per request (the API need not be reachable at build time); API responses
@@ -37,6 +38,7 @@ export default async function LocaleLayout({
     <html lang={locale}>
       <body className="min-h-dvh antialiased">
         <NextIntlClientProvider>
+          <AuthProvider>
           <SiteHeader />
           <main className="mx-auto max-w-6xl px-4 pt-6 pb-24 md:pb-12">{children}</main>
           <footer className="border-t border-border py-8 text-sm text-muted">
@@ -49,6 +51,7 @@ export default async function LocaleLayout({
             </div>
           </footer>
           <MobileNav />
+          </AuthProvider>
         </NextIntlClientProvider>
       </body>
     </html>

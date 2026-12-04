@@ -82,7 +82,8 @@
     "needs_refresh": "Needs refresh",
     "uncertain": "Uncertain",
     "cancelled": "Cancelled",
-    "modified": "Changed"
+    "modified": "Changed",
+    "cancelled_short": "Cancelled"
   },
   "class": {
     "trialFree": "Free trial",
@@ -123,7 +124,11 @@
     "sessions": "{count} sessions",
     "validity": "valid {days} days",
     "student": "student",
-    "kinds": { "drop_in": "Drop-in", "pass": "Class pass", "unlimited": "Unlimited" }
+    "kinds": {
+      "drop_in": "Drop-in",
+      "pass": "Class pass",
+      "unlimited": "Unlimited"
+    }
   },
   "sports": {
     "title": "Sports",
@@ -143,7 +148,11 @@
     "student": "I'm a student",
     "submit": "Build plan",
     "working": "Optimizing…",
-    "variants": { "best_match": "Best match", "cheapest": "Cheapest", "least_travel": "Least travel" },
+    "variants": {
+      "best_match": "Best match",
+      "cheapest": "Cheapest",
+      "least_travel": "Least travel"
+    },
     "monthlyCost": "Monthly cost",
     "travel": "Weekly travel",
     "sessions": "Sessions",
@@ -154,11 +163,136 @@
     "rest_day": "Rest day"
   },
   "weekdays": {
-    "long": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    "short": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    "long": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "short": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ]
   },
   "footer": {
     "tagline": "Every combat sports class in Budapest, in one place.",
     "data": "Schedules list their source and last verification time. It's worth confirming with the gym before your first visit."
+  },
+  "auth": {
+    "login": "Sign in",
+    "logout": "Sign out",
+    "account": "My account",
+    "owner": "My gym",
+    "admin": "Admin",
+    "title": "Sign in to FightFinder",
+    "intro": "Enter your email and we'll send you a sign-in link. No password needed.",
+    "email": "Email address",
+    "send": "Send link",
+    "sent": "We've sent you a sign-in link. Check your inbox.",
+    "notConfigured": "Sign-in is not configured on this server yet.",
+    "required": "You need to sign in to use this.",
+    "loading": "Loading…",
+    "error": "Something went wrong: {detail}"
+  },
+  "account": {
+    "title": "My account",
+    "plans": "My training plans",
+    "newPlan": "New plan name",
+    "create": "Create",
+    "empty": "No saved plans yet. Use the “+ Plan” button in search to add classes.",
+    "calendar": "Calendar subscription (Google, Outlook, Apple)",
+    "copy": "Copy",
+    "copied": "Copied",
+    "rotate": "New link (old one stops working)",
+    "delete": "Delete",
+    "remove": "Remove",
+    "conflicts": "{count, plural, one {# time conflict} other {# time conflicts}}",
+    "stats": "{sessions} classes · {hours} h · {rest} rest days",
+    "inactive": "no longer on the schedule",
+    "claimTitle": "Do you represent a gym?",
+    "claimIntro": "Request access to manage the gym profile. After verification you can edit its schedule.",
+    "claimGym": "Gym",
+    "claimMessage": "Your role at the gym (e.g. owner, head coach)",
+    "claimEvidence": "Supporting link (e.g. your name on the gym's website)",
+    "claimSubmit": "Send request",
+    "claimStatus": {
+      "pending": "Under review",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "privacy": "My data",
+    "export": "Download my data (JSON)",
+    "deleteAccount": "Delete my account",
+    "deleteConfirm": "Delete your account and all saved plans? This cannot be undone."
+  },
+  "plan": {
+    "add": "+ Plan",
+    "added": "✓ In plan",
+    "choose": "Which plan?",
+    "defaultName": "My weekly plan"
+  },
+  "owner": {
+    "title": "Gym management",
+    "none": "You don't manage a gym yet. You can request access on the My account page.",
+    "weeklyClasses": "Weekly classes",
+    "needsAttention": "Needs attention",
+    "pendingChanges": "Pending changes",
+    "openReports": "Open reports",
+    "confirmAll": "Schedule is current – confirm all",
+    "confirm": "Confirm",
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "deactivate": "Discontinue",
+    "deactivateConfirm": "Discontinue this class?",
+    "inactive": "Discontinued",
+    "cancelDate": "Cancel one session",
+    "date": "Date",
+    "reason": "Reason (shown to athletes)",
+    "cancelSubmit": "Cancel session",
+    "upcomingExceptions": "Upcoming changes",
+    "closures": "Closures",
+    "addClosure": "Add closure",
+    "from": "From",
+    "to": "To",
+    "location": "Location",
+    "add": "Add",
+    "newClass": "New class",
+    "sport": "Sport",
+    "titleField": "Name",
+    "day": "Day",
+    "start": "Start",
+    "end": "End",
+    "level": "Level",
+    "coach": "Coach",
+    "prices": "Prices & memberships",
+    "widget": "Embeddable schedule widget for your own website – coming soon.",
+    "publicPage": "Public page"
+  },
+  "admin": {
+    "title": "Administration",
+    "changes": "Data changes",
+    "reports": "Reports",
+    "claims": "Gym claims",
+    "sources": "Data sources",
+    "approve": "Approve",
+    "reject": "Reject",
+    "resolve": "Resolved",
+    "dismiss": "Dismiss",
+    "empty": "Nothing to do.",
+    "current": "Current",
+    "proposed": "Proposed",
+    "forbidden": "This needs moderator permissions.",
+    "byStatus": "Classes by verification status",
+    "failingSources": "Failing sources",
+    "pendingClaims": "Pending claims"
   }
 }

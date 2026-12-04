@@ -3,6 +3,7 @@ import { Bus, Footprints, MapPin } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { type AppLocale, formatHuf, hhmm, sportName } from "@/lib/format";
 import type { Occurrence } from "@/lib/types";
+import { AddToPlanButton } from "./add-to-plan";
 import { CancelledBadge, Pill, VerificationBadge } from "./badges";
 
 export function ClassCard({ item, showDate = false }: { item: Occurrence; showDate?: boolean }) {
@@ -68,6 +69,11 @@ export function ClassCard({ item, showDate = false }: { item: Occurrence; showDa
             </Pill>
           )}
           <VerificationBadge status={item.verification_status} compact />
+          {!cancelled && (
+            <span className="ml-auto">
+              <AddToPlanButton templateId={item.template_id} />
+            </span>
+          )}
         </div>
       </div>
     </article>

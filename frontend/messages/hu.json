@@ -82,7 +82,8 @@
     "needs_refresh": "Frissítés szükséges",
     "uncertain": "Bizonytalan adat",
     "cancelled": "Elmarad",
-    "modified": "Módosult"
+    "modified": "Módosult",
+    "cancelled_short": "Lemondva"
   },
   "class": {
     "trialFree": "Ingyenes próbaedzés",
@@ -123,7 +124,11 @@
     "sessions": "{count} alkalom",
     "validity": "{days} napig érvényes",
     "student": "diák",
-    "kinds": { "drop_in": "Alkalmi", "pass": "Többalkalmas", "unlimited": "Korlátlan" }
+    "kinds": {
+      "drop_in": "Alkalmi",
+      "pass": "Többalkalmas",
+      "unlimited": "Korlátlan"
+    }
   },
   "sports": {
     "title": "Sportágak",
@@ -143,7 +148,11 @@
     "student": "Diák vagyok",
     "submit": "Terv készítése",
     "working": "Számolás…",
-    "variants": { "best_match": "Legjobb egyezés", "cheapest": "Legolcsóbb", "least_travel": "Legkevesebb utazás" },
+    "variants": {
+      "best_match": "Legjobb egyezés",
+      "cheapest": "Legolcsóbb",
+      "least_travel": "Legkevesebb utazás"
+    },
     "monthlyCost": "Havi költség",
     "travel": "Heti utazás",
     "sessions": "Edzések",
@@ -154,11 +163,136 @@
     "rest_day": "Pihenőnap"
   },
   "weekdays": {
-    "long": ["Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat", "Vasárnap"],
-    "short": ["H", "K", "SZE", "CS", "P", "SZO", "V"]
+    "long": [
+      "Hétfő",
+      "Kedd",
+      "Szerda",
+      "Csütörtök",
+      "Péntek",
+      "Szombat",
+      "Vasárnap"
+    ],
+    "short": [
+      "H",
+      "K",
+      "SZE",
+      "CS",
+      "P",
+      "SZO",
+      "V"
+    ]
   },
   "footer": {
     "tagline": "Budapest összes küzdősportedzése egy helyen.",
     "data": "Az órarendek forrással és ellenőrzési időponttal szerepelnek. Edzés előtt érdemes a teremmel is egyeztetni."
+  },
+  "auth": {
+    "login": "Belépés",
+    "logout": "Kilépés",
+    "account": "Fiókom",
+    "owner": "Termem",
+    "admin": "Admin",
+    "title": "Belépés a FightFinderbe",
+    "intro": "Add meg az e-mail-címed, és küldünk egy belépési linket. Jelszó nem kell.",
+    "email": "E-mail-cím",
+    "send": "Link küldése",
+    "sent": "Elküldtük a belépési linket. Nézd meg a postafiókodat.",
+    "notConfigured": "A belépés ezen a szerveren még nincs beállítva.",
+    "required": "Ehhez a funkcióhoz be kell lépned.",
+    "loading": "Betöltés…",
+    "error": "Hiba történt: {detail}"
+  },
+  "account": {
+    "title": "Fiókom",
+    "plans": "Edzésterveim",
+    "newPlan": "Új terv neve",
+    "create": "Létrehozás",
+    "empty": "Még nincs mentett terved. A keresőben a „+ Terv” gombbal adhatsz hozzá edzéseket.",
+    "calendar": "Naptár-feliratkozás (Google, Outlook, Apple)",
+    "copy": "Másolás",
+    "copied": "Másolva",
+    "rotate": "Új link (a régi érvénytelen lesz)",
+    "delete": "Törlés",
+    "remove": "Eltávolítás",
+    "conflicts": "{count} időbeli ütközés",
+    "stats": "{sessions} edzés · {hours} óra · {rest} pihenőnap",
+    "inactive": "már nem szerepel az órarendben",
+    "claimTitle": "Edzőterem képviselője vagy?",
+    "claimIntro": "Kérd a teremprofil kezelési jogát. Ellenőrzés után szerkesztheted az órarendet.",
+    "claimGym": "Terem",
+    "claimMessage": "Kapcsolatod a teremmel (pl. tulajdonos, vezetőedző)",
+    "claimEvidence": "Igazoló link (pl. a terem weboldalán a neved)",
+    "claimSubmit": "Kérelem küldése",
+    "claimStatus": {
+      "pending": "Elbírálás alatt",
+      "approved": "Jóváhagyva",
+      "rejected": "Elutasítva"
+    },
+    "privacy": "Adataim",
+    "export": "Adataim letöltése (JSON)",
+    "deleteAccount": "Fiókom törlése",
+    "deleteConfirm": "Biztosan törlöd a fiókodat és minden mentett tervedet? Ez nem vonható vissza."
+  },
+  "plan": {
+    "add": "+ Terv",
+    "added": "✓ Tervben",
+    "choose": "Melyik tervbe?",
+    "defaultName": "Heti edzéstervem"
+  },
+  "owner": {
+    "title": "Teremkezelés",
+    "none": "Még nem kezelsz edzőtermet. A Fiókom oldalon kérheted egy terem kezelési jogát.",
+    "weeklyClasses": "Heti edzések",
+    "needsAttention": "Ellenőrzésre vár",
+    "pendingChanges": "Függő módosítás",
+    "openReports": "Hibabejelentés",
+    "confirmAll": "Az órarend aktuális – mindet megerősítem",
+    "confirm": "Megerősítés",
+    "edit": "Szerkesztés",
+    "save": "Mentés",
+    "cancel": "Mégse",
+    "deactivate": "Megszüntetés",
+    "deactivateConfirm": "Biztosan megszünteted ezt az edzést?",
+    "inactive": "Megszűnt",
+    "cancelDate": "Egy alkalom lemondása",
+    "date": "Dátum",
+    "reason": "Ok (látják a sportolók)",
+    "cancelSubmit": "Lemondás",
+    "upcomingExceptions": "Közelgő eltérések",
+    "closures": "Zárva tartás",
+    "addClosure": "Zárva tartás hozzáadása",
+    "from": "Kezdete",
+    "to": "Vége",
+    "location": "Helyszín",
+    "add": "Hozzáadás",
+    "newClass": "Új edzés",
+    "sport": "Sportág",
+    "titleField": "Megnevezés",
+    "day": "Nap",
+    "start": "Kezdés",
+    "end": "Vége",
+    "level": "Szint",
+    "coach": "Edző",
+    "prices": "Árak és bérletek",
+    "widget": "Beágyazható órarend a saját weboldaladra – hamarosan.",
+    "publicPage": "Nyilvános oldal"
+  },
+  "admin": {
+    "title": "Adminisztráció",
+    "changes": "Adatmódosítások",
+    "reports": "Hibabejelentések",
+    "claims": "Teremigénylések",
+    "sources": "Adatforrások",
+    "approve": "Jóváhagyás",
+    "reject": "Elutasítás",
+    "resolve": "Megoldva",
+    "dismiss": "Elvetés",
+    "empty": "Nincs teendő.",
+    "current": "Jelenlegi",
+    "proposed": "Javasolt",
+    "forbidden": "Ehhez moderátori jogosultság kell.",
+    "byStatus": "Edzések ellenőrzési állapot szerint",
+    "failingSources": "Hibás forrás",
+    "pendingClaims": "Függő igénylés"
   }
 }

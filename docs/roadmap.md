@@ -10,8 +10,8 @@ Priorities follow section 12 of the system design. ✅ done · 🟡 partial · �
 | Central schedule (templates, exceptions, closures) | ✅ | Occurrences are derived on the fly; materialise into `class_occurrences` when bookings arrive |
 | Advanced search + shareable URLs | ✅ | Age group, accepted passes, gear rental supported in API |
 | Data collection engine | 🟡 | HTML grid/row parsers, pipeline, change detection. **Next:** Playwright, PyMuPDF, Tesseract, openpyxl parsers; Celery + Celery Beat scheduling; per-source rate limits |
-| Data quality | 🟡 | Statuses, owner-data protection, suspicious-scrape guard, staleness job, user reports. **Next:** moderation UI for `change_requests` / `data_reports` |
-| Administration | ⏳ | Needs auth (Supabase) + RBAC + audit log |
+| Data quality | 🟡 | Statuses, owner-data protection, suspicious-scrape guard, staleness job, user reports, moderation UI |
+| Administration | ✅ | Moderation queues, claims, sources, users, audit log. **Next:** duplicate merging, source creation UI, usage analytics |
 
 ## Phase 2 – Differentiators (high)
 
@@ -22,8 +22,10 @@ Priorities follow section 12 of the system design. ✅ done · 🟡 partial · �
 | Membership optimizer | ✅ | Single-gym exact DP; **next:** multi-location memberships, sport passes (Multisport etc.) |
 | Map search | ⏳ | MapLibre GL + `/api/v1/map/gyms` (endpoint exists) |
 | SEO landing pages | 🟡 | Sport and gym pages with canonical/hreflang/JSON-LD; **next:** `/budapest/{sport}/{district}`, sitemap.xml |
-| Personal planner, iCal export, notifications | ⏳ | Needs auth |
-| Gym owner dashboard + embeddable widget | ⏳ | Needs auth + claim verification |
+| Personal planner + iCal export | ✅ | Saved plans, conflict detection, revocable calendar subscription URL. **Next:** drag & drop (dnd-kit), FullCalendar view |
+| Notifications | ⏳ | Owner cancellations/changes already land in `class_exceptions` + audit log; next: notify users whose saved plans contain the class (Resend e-mail, Web Push) via Celery |
+| Gym owner dashboard | ✅ | Edit/confirm/discontinue classes, cancel single sessions, closures, prices (API). **Next:** price editing UI, coach management, statistics |
+| Embeddable widget | ⏳ | iframe widget serving the gym's weekly schedule |
 
 ## Phase 3 – Optional
 

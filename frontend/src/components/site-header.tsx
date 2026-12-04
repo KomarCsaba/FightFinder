@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { CalendarDays, Dumbbell, Search, Sparkles } from "lucide-react";
 import { Link } from "@/i18n/routing";
+import { AuthNav } from "./auth-nav";
 import { LocaleSwitcher } from "./locale-switcher";
 
 export async function SiteHeader() {
@@ -26,7 +27,8 @@ export async function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <div className="ml-auto">
+        <div className="ml-auto flex items-center gap-4">
+          <AuthNav />
           <Suspense>
             <LocaleSwitcher label={t("language")} />
           </Suspense>

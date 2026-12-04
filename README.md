@@ -25,7 +25,11 @@ automatikusan összeállít heti edzéstervet a költségkeret figyelembevétel�
 | Adatgyűjtő keretrendszer: SSRF-védett, robots.txt-t tisztelő letöltő, HTML-parserek, normalizáló, validátor, változásérzékelő | ✅ |
 | Adatminőség: ellenőrzési állapotok, teremvezetői adat védelme, gyanús scrape elutasítása, hibabejelentés | ✅ |
 | Kétnyelvű (hu/en) Next.js felület: főoldal, kereső, heti órarend, termek, sportágak, tervező; mobil + sötét/világos mód | ✅ |
-| Teremvezetői felület, auth, foglalás, értesítések, térkép, fizetés | ⏳ [roadmap](docs/roadmap.md) |
+| Belépés (Supabase Auth, e-mailes link), backendoldali JWT-ellenőrzés, szerepkörök + teremhez kötött jogosultság | ✅ |
+| Teremprofil-igénylés → admin jóváhagyás → teremvezetői felület (edzések szerkesztése, megerősítése, alkalom lemondása, zárva tartás, árak) | ✅ |
+| Moderáció: adatmódosítások jóváhagyása, hibabejelentések, igénylések, adatforrások, felhasználók, auditnapló | ✅ |
+| Mentett heti edzéstervek ütközésjelzéssel, naptár-feliratkozás (iCalendar), GDPR export/törlés | ✅ |
+| Értesítések, térkép, beágyazható widget, foglalás, fizetés | ⏳ [roadmap](docs/roadmap.md) |
 
 ## Felépítés
 
@@ -72,6 +76,25 @@ docker compose up --build
 ```bash
 docker compose exec api python -m app.seed
 ```
+
+## Belépés (Supabase)
+
+1. Hozz létre egy Supabase projektet, és kapcsold be az e-mailes (magic link) belépést.
+2. Backend: `FF_JWT_JWKS_URL=https://<project-ref>.supabase.co/auth/v1/.well-known/jwks.json`
+   (régebbi projekteknél helyette `FF_JWT_SECRET`), és `FF_ADMIN_EMAILS=["te@example.com"]`.
+3. Frontend: `NEXT_PUBLIC_SUPABASE_URL` és `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+
+A szerepköröket a backend tárolja, a tokenben lévő szerepkör-állításokat figyelmen kívül
+hagyja. A teremvezetői jog mindig egy konkrét teremhez kötődik (`gym_members`).
+
+Helyi fejlesztéshez Supabase nélkül (csak `npm run dev` alatt működik):
+
+```bash
+cd backend && FF_JWT_SECRET=valami-hosszu-titok python -m app.devtoken te@example.com
+```
+
+A kapott tokent a böngésző konzoljában: `localStorage.setItem("ff-dev-token", "<token>")`,
+a backendet pedig ugyanazzal az `FF_JWT_SECRET`-tel kell indítani.
 
 ## Tesztek
 

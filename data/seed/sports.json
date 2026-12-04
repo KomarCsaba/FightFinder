@@ -1,0 +1,278 @@
+{
+  "categories": [
+    {
+      "slug": "striking",
+      "name_hu": "Állóharc",
+      "name_en": "Striking",
+      "sort_order": 1,
+      "sports": [
+        {
+          "slug": "boxing",
+          "name_hu": "Ökölvívás",
+          "name_en": "Boxing",
+          "color": "#F59E0B",
+          "aliases": [
+            "box",
+            "boksz",
+            "ökölvívás",
+            "okolvivas",
+            "boxing"
+          ],
+          "description_hu": "Ütésekre épülő olimpiai küzdősport.",
+          "description_en": "Olympic combat sport built on punches."
+        },
+        {
+          "slug": "kickboxing",
+          "name_hu": "Kickbox",
+          "name_en": "Kickboxing",
+          "color": "#EF4444",
+          "aliases": [
+            "kickbox",
+            "kick-box",
+            "kick box",
+            "kickboxing"
+          ],
+          "description_hu": "Ütések és rúgások kombinációja.",
+          "description_en": "Combines punches and kicks."
+        },
+        {
+          "slug": "k1",
+          "name_hu": "K-1",
+          "name_en": "K-1",
+          "color": "#DC2626",
+          "aliases": [
+            "k-1",
+            "k1",
+            "k 1"
+          ],
+          "parent": "kickboxing"
+        },
+        {
+          "slug": "muay-thai",
+          "name_hu": "Muay Thai",
+          "name_en": "Muay Thai",
+          "color": "#FF4D24",
+          "aliases": [
+            "muay thai",
+            "muaythai",
+            "thai box",
+            "thaibox",
+            "thai boksz",
+            "thaiboksz"
+          ],
+          "description_hu": "Thaiföldi „nyolc végtag művészete”: ütések, rúgások, könyök, térd, klincs.",
+          "description_en": "The 'art of eight limbs': punches, kicks, elbows, knees and clinch."
+        },
+        {
+          "slug": "karate",
+          "name_hu": "Karate",
+          "name_en": "Karate",
+          "color": "#A855F7",
+          "aliases": [
+            "karate",
+            "kyokushin",
+            "shotokan"
+          ]
+        },
+        {
+          "slug": "taekwondo",
+          "name_hu": "Taekwondo",
+          "name_en": "Taekwondo",
+          "color": "#8B5CF6",
+          "aliases": [
+            "taekwondo",
+            "tae kwon do",
+            "tkd"
+          ]
+        },
+        {
+          "slug": "sanda",
+          "name_hu": "Sanda",
+          "name_en": "Sanda",
+          "color": "#EC4899",
+          "aliases": [
+            "sanda",
+            "sanshou",
+            "san shou"
+          ]
+        },
+        {
+          "slug": "savate",
+          "name_hu": "Savate",
+          "name_en": "Savate",
+          "color": "#F472B6",
+          "aliases": [
+            "savate",
+            "francia box"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "grappling",
+      "name_hu": "Fogásharc",
+      "name_en": "Grappling",
+      "sort_order": 2,
+      "sports": [
+        {
+          "slug": "bjj",
+          "name_hu": "Brazil jiu-jitsu",
+          "name_en": "Brazilian Jiu-Jitsu",
+          "color": "#3B82F6",
+          "aliases": [
+            "bjj",
+            "brazil jiu jitsu",
+            "brazilian jiu jitsu",
+            "jiu jitsu",
+            "jiujitsu",
+            "gi"
+          ],
+          "description_hu": "Földharcra és feladásokra épülő küzdősport.",
+          "description_en": "Ground fighting and submissions."
+        },
+        {
+          "slug": "no-gi",
+          "name_hu": "No-Gi Grappling",
+          "name_en": "No-Gi Grappling",
+          "color": "#60A5FA",
+          "aliases": [
+            "no-gi",
+            "nogi",
+            "no gi",
+            "no-gi grappling"
+          ],
+          "parent": "bjj"
+        },
+        {
+          "slug": "submission-grappling",
+          "name_hu": "Submission grappling",
+          "name_en": "Submission grappling",
+          "color": "#2563EB",
+          "aliases": [
+            "submission grappling",
+            "sub grappling",
+            "grappling"
+          ]
+        },
+        {
+          "slug": "wrestling",
+          "name_hu": "Birkózás",
+          "name_en": "Wrestling",
+          "color": "#0EA5E9",
+          "aliases": [
+            "birkózás",
+            "birkozas",
+            "wrestling",
+            "szabadfogás",
+            "kötöttfogás"
+          ]
+        },
+        {
+          "slug": "judo",
+          "name_hu": "Judo",
+          "name_en": "Judo",
+          "color": "#06B6D4",
+          "aliases": [
+            "judo",
+            "dzsúdó",
+            "dzsudo"
+          ]
+        },
+        {
+          "slug": "sambo",
+          "name_hu": "Szambó",
+          "name_en": "Sambo",
+          "color": "#14B8A6",
+          "aliases": [
+            "sambo",
+            "szambó",
+            "szambo"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mma",
+      "name_hu": "MMA",
+      "name_en": "Mixed Martial Arts",
+      "sort_order": 3,
+      "sports": [
+        {
+          "slug": "mma",
+          "name_hu": "MMA",
+          "name_en": "MMA",
+          "color": "#22C55E",
+          "aliases": [
+            "mma",
+            "mixed martial arts",
+            "vegyes harcművészet",
+            "ketrecharc"
+          ],
+          "description_hu": "Állóharc és földharc egy sportban.",
+          "description_en": "Striking and grappling combined."
+        },
+        {
+          "slug": "mma-striking",
+          "name_hu": "MMA striking",
+          "name_en": "MMA striking",
+          "color": "#16A34A",
+          "aliases": [
+            "mma striking"
+          ],
+          "parent": "mma"
+        },
+        {
+          "slug": "mma-grappling",
+          "name_hu": "MMA grappling",
+          "name_en": "MMA grappling",
+          "color": "#15803D",
+          "aliases": [
+            "mma grappling"
+          ],
+          "parent": "mma"
+        },
+        {
+          "slug": "combat-sambo",
+          "name_hu": "Harci szambó",
+          "name_en": "Combat sambo",
+          "color": "#4ADE80",
+          "aliases": [
+            "combat sambo",
+            "harci szambo",
+            "harci szambó"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "self-defense",
+      "name_hu": "Önvédelem",
+      "name_en": "Self defense",
+      "sort_order": 4,
+      "sports": [
+        {
+          "slug": "krav-maga",
+          "name_hu": "Krav Maga",
+          "name_en": "Krav Maga",
+          "color": "#94A3B8",
+          "aliases": [
+            "krav maga",
+            "kravmaga"
+          ]
+        },
+        {
+          "slug": "self-defense",
+          "name_hu": "Önvédelem",
+          "name_en": "Self defense",
+          "color": "#64748B",
+          "aliases": [
+            "önvédelem",
+            "onvedelem",
+            "self defense",
+            "self-defence"
+          ]
+        }
+      ]
+    }
+  ]
+}

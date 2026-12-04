@@ -1,0 +1,151 @@
+{
+  "cities": [
+    {
+      "slug": "budapest",
+      "name_hu": "Budapest",
+      "name_en": "Budapest",
+      "country_code": "HU",
+      "timezone": "Europe/Budapest",
+      "districts": [
+        {
+          "slug": "1-kerulet",
+          "number": 1,
+          "name_hu": "I. kerület",
+          "name_en": "District I"
+        },
+        {
+          "slug": "2-kerulet",
+          "number": 2,
+          "name_hu": "II. kerület",
+          "name_en": "District II"
+        },
+        {
+          "slug": "3-kerulet",
+          "number": 3,
+          "name_hu": "III. kerület",
+          "name_en": "District III"
+        },
+        {
+          "slug": "4-kerulet",
+          "number": 4,
+          "name_hu": "IV. kerület",
+          "name_en": "District IV"
+        },
+        {
+          "slug": "5-kerulet",
+          "number": 5,
+          "name_hu": "V. kerület",
+          "name_en": "District V"
+        },
+        {
+          "slug": "6-kerulet",
+          "number": 6,
+          "name_hu": "VI. kerület",
+          "name_en": "District VI"
+        },
+        {
+          "slug": "7-kerulet",
+          "number": 7,
+          "name_hu": "VII. kerület",
+          "name_en": "District VII"
+        },
+        {
+          "slug": "8-kerulet",
+          "number": 8,
+          "name_hu": "VIII. kerület",
+          "name_en": "District VIII"
+        },
+        {
+          "slug": "9-kerulet",
+          "number": 9,
+          "name_hu": "IX. kerület",
+          "name_en": "District IX"
+        },
+        {
+          "slug": "10-kerulet",
+          "number": 10,
+          "name_hu": "X. kerület",
+          "name_en": "District X"
+        },
+        {
+          "slug": "11-kerulet",
+          "number": 11,
+          "name_hu": "XI. kerület",
+          "name_en": "District XI"
+        },
+        {
+          "slug": "12-kerulet",
+          "number": 12,
+          "name_hu": "XII. kerület",
+          "name_en": "District XII"
+        },
+        {
+          "slug": "13-kerulet",
+          "number": 13,
+          "name_hu": "XIII. kerület",
+          "name_en": "District XIII"
+        },
+        {
+          "slug": "14-kerulet",
+          "number": 14,
+          "name_hu": "XIV. kerület",
+          "name_en": "District XIV"
+        },
+        {
+          "slug": "15-kerulet",
+          "number": 15,
+          "name_hu": "XV. kerület",
+          "name_en": "District XV"
+        },
+        {
+          "slug": "16-kerulet",
+          "number": 16,
+          "name_hu": "XVI. kerület",
+          "name_en": "District XVI"
+        },
+        {
+          "slug": "17-kerulet",
+          "number": 17,
+          "name_hu": "XVII. kerület",
+          "name_en": "District XVII"
+        },
+        {
+          "slug": "18-kerulet",
+          "number": 18,
+          "name_hu": "XVIII. kerület",
+          "name_en": "District XVIII"
+        },
+        {
+          "slug": "19-kerulet",
+          "number": 19,
+          "name_hu": "XIX. kerület",
+          "name_en": "District XIX"
+        },
+        {
+          "slug": "20-kerulet",
+          "number": 20,
+          "name_hu": "XX. kerület",
+          "name_en": "District XX"
+        },
+        {
+          "slug": "21-kerulet",
+          "number": 21,
+          "name_hu": "XXI. kerület",
+          "name_en": "District XXI"
+        },
+        {
+          "slug": "22-kerulet",
+          "number": 22,
+          "name_hu": "XXII. kerület",
+          "name_en": "District XXII"
+        },
+        {
+          "slug": "23-kerulet",
+          "number": 23,
+          "name_hu": "XXIII. kerület",
+          "name_en": "District XXIII"
+        }
+      ]
+    }
+  ]
+}

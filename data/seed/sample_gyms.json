@@ -1,0 +1,767 @@
+{
+  "_note": "FICTIONAL SAMPLE DATA. 'Minta' means 'sample'. None of these gyms exist.",
+  "gyms": [
+    {
+      "slug": "minta-fight-academy",
+      "name": "Minta Fight Academy",
+      "description_hu": "Fiktív mintaterem fejlesztéshez és bemutatóhoz.",
+      "description_en": "Fictional sample gym for development and demos.",
+      "has_competition_team": true,
+      "locations": [
+        {
+          "slug": "minta-fight-academy-erzsebetvaros",
+          "name": "Erzsébetváros",
+          "address": "Minta utca 1., 1072 Budapest",
+          "district": "7-kerulet",
+          "lat": 47.4985,
+          "lng": 19.064,
+          "facilities": [
+            "ring",
+            "bags",
+            "tatami"
+          ],
+          "amenities": [
+            "shower",
+            "locker_room"
+          ],
+          "gear_rental": true,
+          "accepted_passes": [
+            "multisport"
+          ],
+          "classes": [
+            {
+              "sport": "muay-thai",
+              "title": "Kezdő Muay Thai",
+              "weekday": 0,
+              "start": "17:00",
+              "end": "18:30",
+              "level": "beginner",
+              "training_type": "technique",
+              "languages": [
+                "hu",
+                "en"
+              ],
+              "trial": "free",
+              "coach": "Minta Edző A",
+              "verification_status": "source_verified"
+            },
+            {
+              "sport": "muay-thai",
+              "title": "Kezdő Muay Thai",
+              "weekday": 3,
+              "start": "17:00",
+              "end": "18:30",
+              "level": "beginner",
+              "training_type": "technique",
+              "languages": [
+                "hu",
+                "en"
+              ],
+              "trial": "free",
+              "coach": "Minta Edző A",
+              "verification_status": "source_verified"
+            },
+            {
+              "sport": "muay-thai",
+              "title": "Haladó Muay Thai",
+              "weekday": 1,
+              "start": "18:30",
+              "end": "20:00",
+              "level": "advanced",
+              "training_type": "sparring",
+              "languages": [
+                "hu"
+              ],
+              "trial": "paid",
+              "coach": null,
+              "verification_status": "source_verified"
+            },
+            {
+              "sport": "muay-thai",
+              "title": "Muay Thai sparring",
+              "weekday": 5,
+              "start": "10:00",
+              "end": "11:30",
+              "level": "intermediate",
+              "training_type": "sparring",
+              "languages": [
+                "hu"
+              ],
+              "trial": "unknown",
+              "coach": null,
+              "verification_status": "source_verified"
+            },
+            {
+              "sport": "boxing",
+              "title": "Boksz alapok",
+              "weekday": 2,
+              "start": "18:00",
+              "end": "19:00",
+              "level": "beginner",
+              "training_type": "technique",
+              "languages": [
+                "hu",
+                "en"
+              ],
+              "trial": "free",
+              "coach": null,
+              "verification_status": "source_verified"
+            }
+          ],
+          "closures": [
+            {
+              "start": "2026-12-24",
+              "end": "2026-12-26",
+              "reason": "Karácsonyi zárva tartás / Christmas closure"
+            }
+          ]
+        }
+      ],
+      "plans": [
+        {
+          "name": "Alkalmi jegy",
+          "kind": "drop_in",
+          "price": 3500
+        },
+        {
+          "name": "10 alkalmas bérlet",
+          "kind": "pass",
+          "price": 30000,
+          "sessions": 10,
+          "validity_days": 60
+        },
+        {
+          "name": "Korlátlan havi bérlet",
+          "kind": "unlimited",
+          "price": 30000,
+          "validity_days": 30
+        },
+        {
+          "name": "Diák havi bérlet",
+          "kind": "unlimited",
+          "price": 22000,
+          "validity_days": 30,
+          "is_student": true
+        }
+      ]
+    },
+    {
+      "slug": "minta-boxing-club",
+      "name": "Minta Boxing Club",
+      "description_hu": "Fiktív ökölvívó klub.",
+      "description_en": "Fictional boxing club.",
+      "locations": [
+        {
+          "slug": "minta-boxing-club-jozsefvaros",
+          "name": "Józsefváros",
+          "address": "Minta tér 2., 1082 Budapest",
+          "district": "8-kerulet",
+          "lat": 47.489,
+          "lng": 19.072,
+          "facilities": [
+            "ring",
+            "bags"
+          ],
+          "amenities": [
+            "locker_room"
+          ],
+          "gear_rental": false,
+          "accepted_passes": [
+            "multisport",
+            "allyouneed"
+          ],
+          "classes": [
+            {
+              "sport": "boxing",
+              "title": "Ökölvívás – minden szint",
+              "weekday": 0,
+              "start": "18:00",
+              "end": "19:00",
+              "level": "all",
+              "training_type": "mixed",
+              "languages": [
+                "hu"
+              ],
+              "trial": "unknown",
+              "coach": null,
+              "verification_status": "source_verified"
+            },
+            {
+              "sport": "boxing",
+              "title": "Ökölvívás – minden szint",
+              "weekday": 2,
+              "start": "18:00",
+              "end": "19:00",
+              "level": "all",
+              "training_type": "mixed",
+              "languages": [
+                "hu"
+              ],
+              "trial": "unknown",
+              "coach": null,
+              "verification_status": "source_verified"
+            },
+            {
+              "sport": "boxing",
+              "title": "Ökölvívás – minden szint",
+              "weekday": 4,
+              "start": "18:00",
+              "end": "19:00",
+              "level": "all",
+              "training_type": "mixed",
+              "languages": [
+                "hu"
+              ],
+              "trial": "unknown",
+              "coach": null,
+              "verification_status": "source_verified"
+            },
+            {
+              "sport": "boxing",
+              "title": "Kesztyűs edzés",
+              "weekday": 5,
+              "start": "11:00",
+              "end": "12:30",
+              "level": "advanced",
+              "training_type": "sparring",
+              "languages": [
+                "hu"
+              ],
+              "trial": "unknown",
+              "coach": null,
+              "verification_status": "owner_confirmed"
+            }
+          ]
+        }
+      ],
+      "plans": [
+        {
+          "name": "Alkalmi jegy",
+          "kind": "drop_in",
+          "price": 3000
+        },
+        {
+          "name": "10 alkalmas bérlet",
+          "kind": "pass",
+          "price": 25000,
+          "sessions": 10,
+          "validity_days": 60
+        },
+        {
+          "name": "Korlátlan havi bérlet",
+          "kind": "unlimited",
+          "price": 24000,
+          "validity_days": 30
+        }
+      ]
+    },
+    {
+      "slug": "minta-combat-gym",
+      "name": "Minta Combat Gym",
+      "description_hu": "Fiktív kick-box és K-1 terem két telephellyel.",
+      "description_en": "Fictional kickboxing and K-1 gym with two locations.",
+      "has_competition_team": true,
+      "locations": [
+        {
+          "slug": "minta-combat-gym-ujbuda",
+          "name": "Újbuda",
+          "address": "Minta körút 3., 1117 Budapest",
+          "district": "11-kerulet",
+          "lat": 47.473,
+          "lng": 19.049,
+          "facilities": [
+            "ring",
+            "cage",
+            "bags"
+          ],
+          "amenities": [
+            "shower",
+            "locker_room",
+            "parking"
+          ],
+          "gear_rental": true,
+          "accepted_passes": [],
+          "classes": [
+            {
+              "sport": "kickboxing",
+              "title": "Kickbox haladó",
+              "weekday": 0,
+              "start": "18:00",
+              "end": "19:30",
+              "level": "advanced",
+              "training_type": "sparring",
+              "languages": [
+                "hu"
+              ],
+              "trial": "unknown",
+              "coach": null,
+              "verification_status": "source_verified"
+            },
+            {
+              "sport": "kickboxing",
+              "title": "Kickbox kezdő",
+              "weekday": 1,
+              "start": "17:30",
+              "end": "19:00",
+              "level": "beginner",
+              "training_type": "technique",
+              "languages": [
+                "hu"
+              ],
+              "trial": "free",
+              "coach": null,
+              "verification_status": "source_verified"
+            },
+            {
+              "sport": "k1",
+              "title": "K-1",
+              "weekday": 3,
+              "start": "18:30",
+              "end": "20:00",
+              "level": "advanced",
+              "training_type": "mixed",
+              "languages": [
+                "hu"
+              ],
+              "trial": "unknown",
+              "coach": null,
+              "verification_status": "source_verified"
+            },
+            {
+              "sport": "kickboxing",
+              "title": "Kickbox kezdő",
+              "weekday": 4,
+              "start": "19:00",
+              "end": "20:30",
+              "level": "beginner",
+              "training_type": "technique",
+              "languages": [
+                "hu"
+              ],
+              "trial": "free",
+              "coach": null,
+              "verification_status": "source_verified"
+            }
+          ]
+        },
+        {
+          "slug": "minta-combat-gym-ujpest",
+          "name": "Újpest",
+          "address": "Minta utca 30., 1043 Budapest",
+          "district": "4-kerulet",
+          "lat": 47.56,
+          "lng": 19.09,
+          "facilities": [
+            "bags",
+            "tatami"
+          ],
+          "amenities": [
+            "shower"
+          ],
+          "gear_rental": false,
+          "accepted_passes": [
+            "multisport"
+          ],
+          "classes": [
+            {
+              "sport": "kickboxing",
+              "title": "Kickbox – minden szint",
+              "weekday": 2,
+              "start": "18:30",
+              "end": "20:00",
+              "level": "all",
+              "training_type": "mixed",
+              "languages": [
+                "hu"
+              ],
+              "trial": "unknown",
+              "coach": null,
+              "verification_status": "needs_refresh"
+            },
+            {
+              "sport": "kickboxing",
+              "title": "Kickbox erőnléti",
+              "weekday": 5,
+              "start": "09:00",
+              "end": "10:00",
+              "level": "all",
+              "training_type": "conditioning",
+              "languages": [
+                "hu"
+              ],
+              "trial": "unknown",
+              "coach": null,
+              "verification_status": "needs_refresh"
+            }
+          ]
+        }
+      ],
+      "plans": [
+        {
+          "name": "Alkalmi jegy",
+          "kind": "drop_in",
+          "price": 3500
+        },
+        {
+          "name": "10 alkalmas bérlet",
+          "kind": "pass",
+          "price": 32000,
+          "sessions": 10,
+          "validity_days": 60
+        },
+        {
+          "name": "Korlátlan havi bérlet",
+          "kind": "unlimited",
+          "price": 28000,
+          "validity_days": 30
+        },
+        {
+          "name": "Diák havi bérlet",
+          "kind": "unlimited",
+          "price": 21000,
+          "validity_days": 30,
+          "is_student": true
+        }
+      ]
+    },
+    {
+      "slug": "minta-grappling-team",
+      "name": "Minta Grappling Team",
+      "description_hu": "Fiktív BJJ és no-gi csapat.",
+      "description_en": "Fictional BJJ and no-gi team.",
+      "locations": [
+        {
+          "slug": "minta-grappling-team-angyalfold",
+          "name": "Angyalföld",
+          "address": "Minta sétány 4., 1134 Budapest",
+          "district": "13-kerulet",
+          "lat": 47.528,
+          "lng": 19.071,
+          "facilities": [
+            "tatami"
+          ],
+          "amenities": [
+            "shower",
+            "locker_room"
+          ],
+          "gear_rental": true,
+          "accepted_passes": [
+            "multisport"
+          ],
+          "classes": [
+            {
+              "sport": "no-gi",
+              "title": "No-Gi Grappling",
+              "weekday": 0,
+              "start": "19:00",
+              "end": "20:30",
+              "level": "all",
+              "training_type": "mixed",
+              "languages": [
+                "hu",
+                "en"
+              ],
+              "trial": "unknown",
+              "coach": null,
+              "verification_status": "source_verified"
+            },
+            {
+              "sport": "bjj",
+              "title": "BJJ Fundamentals",
+              "weekday": 1,
+              "start": "18:00",
+              "end": "19:30",
+              "level": "beginner",
+              "training_type": "technique",
+              "languages": [
+                "en"
+              ],
+              "trial": "free",
+              "coach": null,
+              "verification_status": "source_verified"
+            },
+            {
+              "sport": "bjj",
+              "title": "BJJ haladó",
+              "weekday": 3,
+              "start": "19:00",
+              "end": "20:30",
+              "level": "advanced",
+              "training_type": "mixed",
+              "languages": [
+                "hu",
+                "en"
+              ],
+              "trial": "unknown",
+              "coach": null,
+              "verification_status": "source_verified"
+            },
+            {
+              "sport": "bjj",
+              "title": "Open mat",
+              "weekday": 6,
+              "start": "11:00",
+              "end": "13:00",
+              "level": "all",
+              "training_type": "open_mat",
+              "languages": [
+                "hu",
+                "en"
+              ],
+              "trial": "free",
+              "coach": null,
+              "verification_status": "source_verified"
+            }
+          ]
+        }
+      ],
+      "plans": [
+        {
+          "name": "Alkalmi jegy",
+          "kind": "drop_in",
+          "price": 4000
+        },
+        {
+          "name": "10 alkalmas bérlet",
+          "kind": "pass",
+          "price": 35000,
+          "sessions": 10,
+          "validity_days": 60
+        },
+        {
+          "name": "Korlátlan havi bérlet",
+          "kind": "unlimited",
+          "price": 32000,
+          "validity_days": 30
+        },
+        {
+          "name": "Diák havi bérlet",
+          "kind": "unlimited",
+          "price": 25000,
+          "validity_days": 30,
+          "is_student": true
+        }
+      ]
+    },
+    {
+      "slug": "minta-mma-center",
+      "name": "Minta MMA Center",
+      "description_hu": "Fiktív MMA központ.",
+      "description_en": "Fictional MMA centre.",
+      "has_competition_team": true,
+      "locations": [
+        {
+          "slug": "minta-mma-center-ferencvaros",
+          "name": "Ferencváros",
+          "address": "Minta rakpart 5., 1095 Budapest",
+          "district": "9-kerulet",
+          "lat": 47.48,
+          "lng": 19.075,
+          "facilities": [
+            "cage",
+            "tatami",
+            "bags"
+          ],
+          "amenities": [
+            "shower",
+            "locker_room"
+          ],
+          "gear_rental": false,
+          "accepted_passes": [],
+          "classes": [
+            {
+              "sport": "mma",
+              "title": "MMA kezdő",
+              "weekday": 0,
+              "start": "19:30",
+              "end": "21:00",
+              "level": "beginner",
+              "training_type": "technique",
+              "languages": [
+                "hu",
+                "en"
+              ],
+              "trial": "paid",
+              "coach": null,
+              "verification_status": "source_verified"
+            },
+            {
+              "sport": "mma",
+              "title": "MMA haladó",
+              "weekday": 2,
+              "start": "19:30",
+              "end": "21:00",
+              "level": "advanced",
+              "training_type": "sparring",
+              "languages": [
+                "hu"
+              ],
+              "trial": "unknown",
+              "coach": null,
+              "verification_status": "source_verified"
+            },
+            {
+              "sport": "mma-grappling",
+              "title": "MMA grappling",
+              "weekday": 4,
+              "start": "17:00",
+              "end": "18:30",
+              "level": "intermediate",
+              "training_type": "mixed",
+              "languages": [
+                "hu"
+              ],
+              "trial": "unknown",
+              "coach": null,
+              "verification_status": "source_verified"
+            },
+            {
+              "sport": "wrestling",
+              "title": "Birkózás MMA-hoz",
+              "weekday": 1,
+              "start": "07:00",
+              "end": "08:00",
+              "level": "all",
+              "training_type": "technique",
+              "languages": [
+                "hu"
+              ],
+              "trial": "unknown",
+              "coach": null,
+              "verification_status": "uncertain"
+            }
+          ]
+        }
+      ],
+      "plans": [
+        {
+          "name": "Alkalmi jegy",
+          "kind": "drop_in",
+          "price": 4500
+        },
+        {
+          "name": "10 alkalmas bérlet",
+          "kind": "pass",
+          "price": 38000,
+          "sessions": 10,
+          "validity_days": 60
+        },
+        {
+          "name": "Korlátlan havi bérlet",
+          "kind": "unlimited",
+          "price": 35000,
+          "validity_days": 30
+        }
+      ]
+    },
+    {
+      "slug": "minta-dojo",
+      "name": "Minta Dojo",
+      "description_hu": "Fiktív judo és karate dojo.",
+      "description_en": "Fictional judo and karate dojo.",
+      "locations": [
+        {
+          "slug": "minta-dojo-obuda",
+          "name": "Óbuda",
+          "address": "Minta köz 6., 1033 Budapest",
+          "district": "3-kerulet",
+          "lat": 47.542,
+          "lng": 19.04,
+          "facilities": [
+            "tatami"
+          ],
+          "amenities": [
+            "locker_room",
+            "parking"
+          ],
+          "gear_rental": false,
+          "accepted_passes": [
+            "multisport"
+          ],
+          "classes": [
+            {
+              "sport": "judo",
+              "title": "Judo felnőtt",
+              "weekday": 1,
+              "start": "18:00",
+              "end": "19:30",
+              "level": "all",
+              "training_type": "mixed",
+              "languages": [
+                "hu"
+              ],
+              "trial": "unknown",
+              "coach": null,
+              "verification_status": "source_verified"
+            },
+            {
+              "sport": "judo",
+              "title": "Judo felnőtt",
+              "weekday": 3,
+              "start": "18:00",
+              "end": "19:30",
+              "level": "all",
+              "training_type": "mixed",
+              "languages": [
+                "hu"
+              ],
+              "trial": "unknown",
+              "coach": null,
+              "verification_status": "source_verified"
+            },
+            {
+              "sport": "karate",
+              "title": "Kyokushin karate",
+              "weekday": 2,
+              "start": "18:30",
+              "end": "20:00",
+              "level": "all",
+              "training_type": "mixed",
+              "languages": [
+                "hu"
+              ],
+              "trial": "unknown",
+              "coach": null,
+              "verification_status": "source_verified"
+            },
+            {
+              "sport": "krav-maga",
+              "title": "Krav Maga önvédelem",
+              "weekday": 4,
+              "start": "18:00",
+              "end": "19:30",
+              "level": "beginner",
+              "training_type": "technique",
+              "languages": [
+                "hu"
+              ],
+              "trial": "free",
+              "coach": null,
+              "verification_status": "source_verified"
+            }
+          ]
+        }
+      ],
+      "plans": [
+        {
+          "name": "Alkalmi jegy",
+          "kind": "drop_in",
+          "price": 2500
+        },
+        {
+          "name": "10 alkalmas bérlet",
+          "kind": "pass",
+          "price": 20000,
+          "sessions": 10,
+          "validity_days": 60
+        },
+        {
+          "name": "Korlátlan havi bérlet",
+          "kind": "unlimited",
+          "price": 18000,
+          "validity_days": 30
+        }
+      ]
+    }
+  ]
+}

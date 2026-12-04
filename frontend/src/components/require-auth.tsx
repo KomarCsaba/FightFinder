@@ -13,7 +13,7 @@ export function RequireAuth({ children }: { children: React.ReactNode }) {
     return (
       <div className="space-y-3 py-8">
         <p>{t("required")}</p>
-        <Link href="/login" className="inline-block rounded-md bg-accent px-4 py-2 font-semibold text-white">
+        <Link href="/login" className="inline-block rounded-md bg-accent-strong px-4 py-2 font-semibold text-white">
           {t("login")}
         </Link>
       </div>
@@ -23,5 +23,5 @@ export function RequireAuth({ children }: { children: React.ReactNode }) {
 
 export function ErrorNote({ detail }: { detail: string }) {
   const t = useTranslations("auth");
-  return <p className="text-sm text-rose-400">{t("error", { detail })}</p>;
+  return <p className="text-sm text-rose-700 dark:text-rose-400">{t("error", { detail })}</p>;
 }

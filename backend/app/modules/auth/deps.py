@@ -3,6 +3,7 @@ from collections.abc import Callable
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
@@ -45,7 +46,14 @@ def current_user(
             display_name=(claims.get("user_metadata") or {}).get("name"),
         )
         db.add(user)
-        db.commit()
+        try:
+            db.commit()
+        except IntegrityError:
+            # a parallel first request provisioned the same user a moment earlier
+            db.rollback()
+            user = db.get(User, claims["sub"])
+            if user is None:
+                raise
     elif email and user.email != email:
         user.email = email
         db.commit()

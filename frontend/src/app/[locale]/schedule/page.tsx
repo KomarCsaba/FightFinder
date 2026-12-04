@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { api } from "@/lib/api";
-import { type AppLocale, addDays, budapestNow, hhmm, sportName } from "@/lib/format";
+import { type AppLocale, addDays, budapestNow, hhmm, sportName, textOn } from "@/lib/format";
 
 type Props = {
   params: Promise<{ locale: AppLocale }>;
@@ -66,9 +66,9 @@ export default async function SchedulePage({ params, searchParams }: Props) {
             <Link
               key={s.slug}
               href={{ pathname: "/schedule", query: q({ sports: toggle(s.slug) }) }}
-              aria-pressed={active}
-              className={`rounded-full border px-3 py-1 text-sm ${active ? "border-transparent text-white" : "border-border text-muted"}`}
-              style={active ? { background: s.color } : undefined}
+              aria-current={active ? "true" : undefined}
+              className={`rounded-full border px-3 py-1 text-sm ${active ? "border-transparent" : "border-border text-muted"}`}
+              style={active ? { background: s.color, color: textOn(s.color) } : undefined}
             >
               {sportName(s, locale)}
             </Link>
@@ -99,7 +99,7 @@ export default async function SchedulePage({ params, searchParams }: Props) {
                     {o.gym.name}
                   </Link>
                   <div className="text-muted">{t(`levels.${o.level}`)}</div>
-                  {o.status === "cancelled" && <div className="text-rose-400">{t("status.cancelled")}</div>}
+                  {o.status === "cancelled" && <div className="text-rose-700 dark:text-rose-400">{t("status.cancelled")}</div>}
                 </li>
               ))}
             </ul>

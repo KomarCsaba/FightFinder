@@ -1,0 +1,7 @@
+# Test-only signing secrets are intentionally committed; real keys live in the deployment's secret store.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "test fixtures"
+paths = ['''backend/tests/''', '''frontend/e2e/''', '''frontend/playwright\.config\.ts''', '''\.env\.example''']

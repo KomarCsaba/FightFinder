@@ -49,8 +49,8 @@ export default function LoginPage() {
               className="w-full rounded-md border border-border bg-surface px-3 py-2"
             />
           </label>
-          {state === "error" && <p className="text-sm text-rose-400">{t("error", { detail: error })}</p>}
-          <button disabled={state === "sending"} className="w-full rounded-md bg-accent py-2 font-semibold text-white disabled:opacity-60">
+          {state === "error" && <p className="text-sm text-rose-700 dark:text-rose-400">{t("error", { detail: error })}</p>}
+          <button disabled={state === "sending"} className="w-full rounded-md bg-accent-strong py-2 font-semibold text-white disabled:opacity-60">
             {t("send")}
           </button>
         </form>

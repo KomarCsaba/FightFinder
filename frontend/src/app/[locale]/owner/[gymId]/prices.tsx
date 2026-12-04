@@ -71,7 +71,7 @@ function PlanForm({ initial, onSave, onCancel }: { initial: Draft; onSave: (d: D
         {t("student")}
       </label>
       <div className="flex items-end gap-2 sm:col-span-6">
-        <button className="rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-white">{onCancel ? t("save") : t("add")}</button>
+        <button className="rounded-md bg-accent-strong px-3 py-1.5 text-sm font-semibold text-white">{onCancel ? t("save") : t("add")}</button>
         {onCancel && (
           <button type="button" onClick={onCancel} className="rounded-md border border-border px-3 py-1.5 text-sm">
             {t("cancel")}
@@ -173,7 +173,7 @@ export function EmbedSnippet({ slug }: { slug: string }) {
         ))}
       </div>
       <div className="flex flex-wrap items-start gap-2">
-        <code className="block max-w-full flex-1 overflow-x-auto rounded bg-surface-2 p-2 text-xs whitespace-nowrap">{code}</code>
+        <code tabIndex={0} className="block max-w-full flex-1 overflow-x-auto rounded bg-surface-2 p-2 text-xs whitespace-nowrap">{code}</code>
         <button
           className="rounded-md border border-border px-3 py-1.5 text-sm"
           onClick={async () => {

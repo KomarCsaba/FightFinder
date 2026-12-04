@@ -35,10 +35,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: A
               className="w-full rounded-lg border border-border bg-surface py-3 pr-3 pl-10 outline-none focus:border-accent"
             />
           </label>
-          <button className="rounded-lg bg-accent px-5 font-semibold text-white">{t("searchButton")}</button>
+          <button className="rounded-lg bg-accent-strong px-5 font-semibold text-white">{t("searchButton")}</button>
         </form>
         <div className="flex flex-wrap gap-2">
-          <Link href="/training" className="rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-white">
+          <Link href="/training" className="rounded-full bg-accent-strong px-4 py-1.5 text-sm font-medium text-white">
             {t("all")}
           </Link>
           {topSports.map((s) => (
@@ -125,7 +125,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: A
         {process.env.CONTACT_EMAIL && (
           <a
             href={`mailto:${process.env.CONTACT_EMAIL}`}
-            className="mt-4 inline-block rounded-lg bg-accent px-4 py-2 font-semibold text-white"
+            className="mt-4 inline-block rounded-lg bg-accent-strong px-4 py-2 font-semibold text-white"
           >
             {t("ownersCta")}
           </a>

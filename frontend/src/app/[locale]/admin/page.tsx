@@ -164,7 +164,7 @@ function Changes() {
             </table>
           )}
           <div className="flex gap-2">
-            <button className={`${btn} bg-emerald-600 text-white`} onClick={() => act(`/admin/change-requests/${c.id}/approve`)}>
+            <button className={`${btn} bg-emerald-700 text-white`} onClick={() => act(`/admin/change-requests/${c.id}/approve`)}>
               {t("approve")}
             </button>
             <button className={`${btn} border border-border`} onClick={() => act(`/admin/change-requests/${c.id}/reject`)}>
@@ -192,7 +192,7 @@ function Reports() {
           </p>
           <p>{r.message}</p>
           <div className="flex gap-2">
-            <button className={`${btn} bg-emerald-600 text-white`} onClick={() => act(`/admin/reports/${r.id}`, { status: "resolved" })}>
+            <button className={`${btn} bg-emerald-700 text-white`} onClick={() => act(`/admin/reports/${r.id}`, { status: "resolved" })}>
               {t("resolve")}
             </button>
             <button className={`${btn} border border-border`} onClick={() => act(`/admin/reports/${r.id}`, { status: "dismissed" })}>
@@ -225,7 +225,7 @@ function Claims() {
             </a>
           )}
           <div className="flex gap-2">
-            <button className={`${btn} bg-emerald-600 text-white`} onClick={() => act(`/admin/claims/${c.id}/approve`)}>
+            <button className={`${btn} bg-emerald-700 text-white`} onClick={() => act(`/admin/claims/${c.id}/approve`)}>
               {t("approve")}
             </button>
             <button className={`${btn} border border-border`} onClick={() => act(`/admin/claims/${c.id}/reject`)}>

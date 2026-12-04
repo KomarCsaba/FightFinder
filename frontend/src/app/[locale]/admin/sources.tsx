@@ -195,7 +195,7 @@ function NewSource({ options, onDone }: { options: Options; onDone: () => Promis
         <span className="text-muted">{t("notes")}</span>
         <textarea className={input} rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={t("notesPlaceholder")} />
       </label>
-      <button className="rounded-md bg-accent px-4 py-2 text-sm font-semibold text-white">{t("create")}</button>
+      <button className="rounded-md bg-accent-strong px-4 py-2 text-sm font-semibold text-white">{t("create")}</button>
     </form>
   );
 }
@@ -247,10 +247,10 @@ function SourceCard({ source: s, options, onChange }: { source: Source; options:
           )}
         </div>
         <div className="flex items-center gap-2">
-          <span className={`rounded px-2 py-0.5 text-xs ${s.usage_permitted ? "bg-emerald-500/15 text-emerald-400" : "bg-amber-500/15 text-amber-400"}`}>
+          <span className={`rounded px-2 py-0.5 text-xs ${s.usage_permitted ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" : "bg-amber-500/15 text-amber-700 dark:text-amber-400"}`}>
             {s.usage_permitted ? t("permitted") : t("notPermitted")}
           </span>
-          {s.last_status && <span className={`text-xs ${failing ? "text-rose-400" : "text-muted"}`}>{s.last_status}</span>}
+          {s.last_status && <span className={`text-xs ${failing ? "text-rose-700 dark:text-rose-400" : "text-muted"}`}>{s.last_status}</span>}
         </div>
       </header>
       {err && <ErrorNote detail={err} />}
@@ -263,7 +263,7 @@ function SourceCard({ source: s, options, onChange }: { source: Source; options:
             updated: s.last_report.updated ?? 0,
             queued: s.last_report.queued_for_review ?? 0,
           })}
-          {s.last_report.errors?.[0] && <span className="block text-rose-400">{s.last_report.errors[0]}</span>}
+          {s.last_report.errors?.[0] && <span className="block text-rose-700 dark:text-rose-400">{s.last_report.errors[0]}</span>}
         </p>
       )}
       {!s.adapter && options && (
@@ -329,10 +329,10 @@ function PreviewTable({ preview }: { preview: Preview }) {
     <div className="space-y-2">
       <p className="text-xs text-muted">
         {t("sources.previewSummary", { parsed: preview.parsed, valid: preview.valid })}
-        {preview.trust === "uncertain" && <span className="ml-2 text-amber-400">{t("sources.ocrNote")}</span>}
+        {preview.trust === "uncertain" && <span className="ml-2 text-amber-700 dark:text-amber-400">{t("sources.ocrNote")}</span>}
       </p>
       {preview.errors.length > 0 && (
-        <ul className="max-h-32 list-disc overflow-auto pl-5 text-xs text-rose-400">
+        <ul className="max-h-32 list-disc overflow-auto pl-5 text-xs text-rose-700 dark:text-rose-400">
           {preview.errors.map((e, i) => (
             <li key={i}>{e}</li>
           ))}

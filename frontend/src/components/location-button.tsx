@@ -19,7 +19,7 @@ export function LocationButton({ labels }: { labels: { use: string; set: string;
 
   if (hasOrigin) {
     return (
-      <div className="flex items-center gap-2 text-sm text-emerald-400">
+      <div className="flex items-center gap-2 text-sm text-emerald-700 dark:text-emerald-400">
         <LocateFixed size={16} aria-hidden /> {labels.set}
         <button
           type="button"

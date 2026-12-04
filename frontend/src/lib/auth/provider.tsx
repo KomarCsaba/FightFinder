@@ -9,7 +9,12 @@ const supabaseConfigured = !!(process.env.NEXT_PUBLIC_SUPABASE_URL && process.en
 /** Local development without a Supabase project: put a backend-signed test token in
  *  localStorage["ff-dev-token"] (see README). Disabled in production builds. */
 const DEV_TOKEN_KEY = "ff-dev-token";
-const devAuthAllowed = process.env.NODE_ENV === "development";
+// Dev tokens: in `next dev`, or in an end-to-end test build (NEXT_PUBLIC_E2E_DEV_AUTH=1)
+// that has no Supabase project. Production builds always configure Supabase, so the
+// flag cannot turn this on there; the API still verifies every token's signature.
+const devAuthAllowed =
+  process.env.NODE_ENV === "development" ||
+  (process.env.NEXT_PUBLIC_E2E_DEV_AUTH === "1" && !process.env.NEXT_PUBLIC_SUPABASE_URL);
 
 interface AuthState {
   ready: boolean;

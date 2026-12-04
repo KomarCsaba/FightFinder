@@ -19,17 +19,21 @@ automatikusan összeállít heti edzéstervet a költségkeret figyelembevétel�
 | Termek több helyszínnel, árakkal, felszereltséggel | ✅ |
 | Heti órarend-sablonok, kéthetes edzések, egyszeri elmaradás/módosítás, ünnepi zárva tartás | ✅ |
 | Részletes kereső (sportág, nap, időablak, szint, kerület, nyelv, próbaedzés, ár, utazási idő), megosztható URL | ✅ |
-| Utazási idő – heurisztikus becslés (OpenTripPlanner-csatlakozás előtt) | ✅ |
+| Utazási idő – OpenTripPlanner 2 (BKK GTFS + OSM, `FF_OTP_URL`), kiesésnél heurisztikus becslés | ✅ |
 | Bérletoptimalizáló (pontos DP, `Decimal`) | ✅ |
 | Automatikus edzéstervező (OR-Tools CP-SAT): ütközés, utazás, költségkeret, pihenőnap, foglaltság | ✅ |
-| Adatgyűjtő keretrendszer: SSRF-védett, robots.txt-t tisztelő letöltő, HTML-parserek, normalizáló, validátor, változásérzékelő | ✅ |
+| Adatgyűjtő keretrendszer: SSRF-védett, robots.txt-t tisztelő letöltő, normalizáló, validátor, változásérzékelő | ✅ |
+| Forrásformátumok: HTML-táblázat/szöveg, PDF (táblázat → szöveg → OCR), plakátkép (OCR, „bizonytalan”), Excel, CSV, JavaScriptes oldal; adminból konfigurálható, előnézettel | ✅ |
+| Értesítések (oldalon belül, e-mail, Web Push) mentett órák elmaradásáról/változásáról; teremvezetői emlékeztető; Celery háttérfeladatok | ✅ |
+| Térképes kereső (MapLibre + OpenFreeMap), PWA (offline oldal, telepíthető) | ✅ |
+| SEO: sportág × kerület oldalak, sitemap, robots; beágyazható órarend-widget termeknek | ✅ |
 | Adatminőség: ellenőrzési állapotok, teremvezetői adat védelme, gyanús scrape elutasítása, hibabejelentés | ✅ |
 | Kétnyelvű (hu/en) Next.js felület: főoldal, kereső, heti órarend, termek, sportágak, tervező; mobil + sötét/világos mód | ✅ |
 | Belépés (Supabase Auth, e-mailes link), backendoldali JWT-ellenőrzés, szerepkörök + teremhez kötött jogosultság | ✅ |
 | Teremprofil-igénylés → admin jóváhagyás → teremvezetői felület (edzések szerkesztése, megerősítése, alkalom lemondása, zárva tartás, árak) | ✅ |
 | Moderáció: adatmódosítások jóváhagyása, hibabejelentések, igénylések, adatforrások, felhasználók, auditnapló | ✅ |
 | Mentett heti edzéstervek ütközésjelzéssel, naptár-feliratkozás (iCalendar), GDPR export/törlés | ✅ |
-| Értesítések, térkép, beágyazható widget, foglalás, fizetés | ⏳ [roadmap](docs/roadmap.md) |
+| Foglalás, fizetés | ⏳ [roadmap](docs/roadmap.md) |
 
 ## Felépítés
 
@@ -110,8 +114,19 @@ cd backend && FF_TEST_DATABASE_URL=postgresql+psycopg://fightfinder:fightfinder@
 cd frontend && npm test && npm run lint && npm run typecheck
 ```
 
-A CI (GitHub Actions) mindkettőt futtatja, valódi PostgreSQL-lel, és ellenőrzi, hogy a
-migrációk egyeznek a modellekkel.
+Böngészős végponttól végpontig tesztek (Playwright + axe akadálymentességi ellenőrzés,
+asztali és mobil nézet; a backend saját SQLite-adatbázissal indul a 8100-as porton):
+
+```bash
+cd frontend && npm run build:e2e && npm run e2e
+```
+
+API-szerződés: ha a backend sémái változnak, `cd frontend && npm run gen:api` frissíti az
+`openapi.json`-t és a TypeScript-típusokat; a CI eltérés esetén hibát jelez.
+
+A CI (GitHub Actions) mindezt futtatja, valódi PostgreSQL-lel, ellenőrzi, hogy a migrációk
+egyeznek a modellekkel, és hogy az API-szerződés naprakész. A `security` workflow CodeQL-t,
+Gitleaks titokkeresést, `pip-audit`/`npm audit` függőségellenőrzést és Trivy képszkennelést futtat.
 
 ## Példa API-hívások
 

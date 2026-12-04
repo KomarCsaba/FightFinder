@@ -87,7 +87,7 @@ function Dashboard({ gymId }: { gymId: number }) {
         ).map(([k, v]) => (
           <div key={k} className="rounded-lg border border-border bg-surface p-4">
             <dt className="text-sm text-muted">{t(`owner.${k}`)}</dt>
-            <dd className={`font-display text-4xl font-bold ${k === "needsAttention" && v > 0 ? "text-amber-400" : ""}`}>{v}</dd>
+            <dd className={`font-display text-4xl font-bold ${k === "needsAttention" && v > 0 ? "text-amber-700 dark:text-amber-400" : ""}`}>{v}</dd>
           </div>
         ))}
       </dl>
@@ -95,7 +95,7 @@ function Dashboard({ gymId }: { gymId: number }) {
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-2xl font-bold uppercase">{t("gyms.weekly")}</h2>
-          <button onClick={() => call(`/owner/gyms/${gymId}/confirm-all`, { method: "POST" })} className="rounded-md bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white">
+          <button onClick={() => call(`/owner/gyms/${gymId}/confirm-all`, { method: "POST" })} className="rounded-md bg-emerald-700 px-3 py-1.5 text-sm font-semibold text-white">
             <Check size={14} className="mr-1 inline" aria-hidden />
             {t("owner.confirmAll")}
           </button>
@@ -129,7 +129,7 @@ function Dashboard({ gymId }: { gymId: number }) {
                 <li key={e.id} className="flex items-center gap-2">
                   <span className="font-semibold">{e.date}</span>
                   <span>{c?.title}</span>
-                  <span className="text-rose-400">{e.kind === "cancelled" ? t("status.cancelled_short") : t("status.modified")}</span>
+                  <span className="text-rose-700 dark:text-rose-400">{e.kind === "cancelled" ? t("status.cancelled_short") : t("status.modified")}</span>
                   {e.reason && <span className="text-muted">· {e.reason}</span>}
                   <button aria-label="✕" onClick={() => call(`/owner/exceptions/${e.id}`, { method: "DELETE" })} className="ml-auto text-muted hover:text-fg">
                     <X size={14} aria-hidden />
@@ -180,7 +180,7 @@ function ClassRow({ c, sportLabel, call }: { c: OwnerClass; sportLabel: string; 
               ))}
             </select>
             <input aria-label={t("owner.coach")} placeholder={t("owner.coach")} className={`${input} w-36`} value={edit.coach_name} onChange={(e) => setEdit({ ...edit, coach_name: e.target.value })} />
-            <button className="rounded-md bg-accent px-3 py-1 text-white">{t("owner.save")}</button>
+            <button className="rounded-md bg-accent-strong px-3 py-1 text-white">{t("owner.save")}</button>
             <button type="button" onClick={() => setMode("view")} className="px-2 text-muted">
               {t("owner.cancel")}
             </button>
@@ -226,7 +226,7 @@ function ClassRow({ c, sportLabel, call }: { c: OwnerClass; sportLabel: string; 
             <div className="flex flex-wrap items-center justify-end gap-2">
               <VerificationBadge status={c.verification_status as VerificationStatus} compact />
               {c.verification_status !== "owner_confirmed" && (
-                <button onClick={() => call(`/owner/classes/${c.id}/confirm`, { method: "POST" })} className="rounded border border-emerald-600/60 px-2 py-0.5 text-xs text-emerald-400">
+                <button onClick={() => call(`/owner/classes/${c.id}/confirm`, { method: "POST" })} className="rounded border border-emerald-600/60 px-2 py-0.5 text-xs text-emerald-700 dark:text-emerald-400">
                   {t("owner.confirm")}
                 </button>
               )}
@@ -239,7 +239,7 @@ function ClassRow({ c, sportLabel, call }: { c: OwnerClass; sportLabel: string; 
               </button>
               <button
                 onClick={() => confirm(t("owner.deactivateConfirm")) && call(`/owner/classes/${c.id}`, { method: "DELETE" })}
-                className="rounded border border-rose-500/50 px-2 py-0.5 text-xs text-rose-400"
+                className="rounded border border-rose-500/50 px-2 py-0.5 text-xs text-rose-700 dark:text-rose-400"
               >
                 {t("owner.deactivate")}
               </button>
@@ -303,7 +303,7 @@ function NewClass({ gym, sports, call }: { gym: OwnerGym; sports: { slug: string
             </option>
           ))}
         </select>
-        <button className="rounded-md bg-accent px-4 py-1.5 font-semibold text-white">{t("owner.add")}</button>
+        <button className="rounded-md bg-accent-strong px-4 py-1.5 font-semibold text-white">{t("owner.add")}</button>
       </form>
     </section>
   );

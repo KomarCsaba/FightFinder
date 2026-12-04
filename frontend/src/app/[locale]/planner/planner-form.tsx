@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-import { type AppLocale, formatHuf, hhmm } from "@/lib/format";
+import { type AppLocale, formatHuf, hhmm, textOn } from "@/lib/format";
 import type { PlanVariant } from "@/lib/types";
 
 type SportOption = { slug: string; name: string; color: string };
@@ -76,8 +76,8 @@ export function PlannerForm({ sports }: { sports: SportOption[] }) {
                   type="button"
                   aria-pressed={on}
                   onClick={() => toggle(s.slug)}
-                  className={`rounded-full border px-3 py-1 text-sm ${on ? "border-transparent text-white" : "border-border text-muted"}`}
-                  style={on ? { background: s.color } : undefined}
+                  className={`rounded-full border px-3 py-1 text-sm ${on ? "border-transparent" : "border-border text-muted"}`}
+                  style={on ? { background: s.color, color: textOn(s.color) } : undefined}
                 >
                   {s.name}
                 </button>
@@ -150,14 +150,14 @@ export function PlannerForm({ sports }: { sports: SportOption[] }) {
           {t("planner.student")}
         </label>
 
-        {error && <p className="text-sm text-rose-400">{error}</p>}
-        <button disabled={state === "working"} className="w-full rounded-md bg-accent py-2 font-semibold text-white disabled:opacity-60">
+        {error && <p className="text-sm text-rose-700 dark:text-rose-400">{error}</p>}
+        <button disabled={state === "working"} className="w-full rounded-md bg-accent-strong py-2 font-semibold text-white disabled:opacity-60">
           {state === "working" ? t("planner.working") : t("planner.submit")}
         </button>
       </form>
 
       <section aria-live="polite" className="space-y-6">
-        {state === "error" && <p className="text-rose-400">{t("planner.error")}</p>}
+        {state === "error" && <p className="text-rose-700 dark:text-rose-400">{t("planner.error")}</p>}
         {variants && variants.every((v) => v.sessions === 0) && <p className="text-muted">{t("planner.none")}</p>}
         {variants
           ?.filter((v) => v.sessions > 0)

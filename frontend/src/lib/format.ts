@@ -60,3 +60,17 @@ export function addDays(iso: string, days: number): string {
   const dt = new Date(Date.UTC(y, m - 1, d + days));
   return dt.toISOString().slice(0, 10);
 }
+
+/** Black or white text, whichever is more readable on the given background (WCAG). */
+export function textOn(hex: string): "#ffffff" | "#0b0d10" {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex);
+  if (!m) return "#ffffff";
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const c = parseInt(m[1].slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  const L = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  const vsWhite = 1.05 / (L + 0.05);
+  const vsBlack = (L + 0.05) / (0.0044 + 0.05);
+  return vsWhite >= vsBlack ? "#ffffff" : "#0b0d10";
+}

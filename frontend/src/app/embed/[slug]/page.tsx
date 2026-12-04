@@ -96,7 +96,7 @@ export default async function EmbedSchedule({ params, searchParams }: Props) {
           </div>
           <footer className="text-xs" style={{ color: colors.muted }}>
             <a href={`${site}/${locale}/gyms/${slug}`} target="_blank" rel="noopener">
-              {t("poweredBy")} <strong>FIGHT<span style={{ color: "#ff4d24" }}>FINDER</span></strong>
+              {t("poweredBy")} <strong>FIGHT<span style={{ color: theme === "dark" ? "#ff4d24" : "#a8330e" }}>FINDER</span></strong>
             </a>
           </footer>
         </div>

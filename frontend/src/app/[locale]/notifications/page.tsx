@@ -7,6 +7,7 @@ import { useAuth } from "@/lib/auth/provider";
 import { apiFetch, HttpError, useApi } from "@/lib/auth/client-api";
 import type { Me, NotificationList, NotificationSettings } from "@/lib/account-types";
 import { currentSubscription, disablePush, enablePush, pushSupported } from "@/lib/push";
+import { NOTIFICATIONS_CHANGED } from "@/components/notification-bell";
 
 export default function NotificationsPage() {
   return (
@@ -28,6 +29,7 @@ function Notifications() {
     try {
       await apiFetch(token, "/me/notifications/read-all", { method: "POST" });
       await list.reload();
+      window.dispatchEvent(new Event(NOTIFICATIONS_CHANGED));
     } catch (e) {
       setErr(e instanceof HttpError ? e.detail : String(e));
     }
@@ -36,7 +38,10 @@ function Notifications() {
   const open = async (id: number, url: string | null, read: boolean) => {
     if (!read) await apiFetch(token, `/me/notifications/${id}/read`, { method: "POST" }).catch(() => undefined);
     if (url) window.location.href = url.replace(/^https?:\/\/[^/]+/, "");
-    else await list.reload();
+    else {
+      await list.reload();
+      window.dispatchEvent(new Event(NOTIFICATIONS_CHANGED));
+    }
   };
 
   return (
@@ -62,7 +67,7 @@ function Notifications() {
               >
                 <span
                   aria-hidden
-                  className={`mt-1.5 size-2 shrink-0 rounded-full ${n.read_at ? "bg-transparent" : "bg-accent"}`}
+                  className={`mt-1.5 size-2 shrink-0 rounded-full ${n.read_at ? "bg-transparent" : "bg-accent-strong"}`}
                 />
                 <span className="space-y-1">
                   <span className="block font-semibold">

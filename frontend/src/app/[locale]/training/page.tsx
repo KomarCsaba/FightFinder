@@ -176,7 +176,7 @@ export default async function TrainingPage({ params, searchParams }: Props) {
           </label>
 
           <div className="flex gap-2">
-            <button className="flex-1 rounded-md bg-accent py-2 font-semibold text-white">{t("filters.apply")}</button>
+            <button className="flex-1 rounded-md bg-accent-strong py-2 font-semibold text-white">{t("filters.apply")}</button>
             <Link href="/training" className="rounded-md border border-border px-3 py-2 text-sm">
               {t("filters.reset")}
             </Link>

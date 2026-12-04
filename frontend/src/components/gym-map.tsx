@@ -122,7 +122,7 @@ export function GymMap({ points, styleUrl }: { points: MapPoint[]; styleUrl: str
   };
 
   const chip = (active: boolean) =>
-    `rounded-full border px-3 py-1 text-sm ${active ? "border-accent bg-accent text-white" : "border-border bg-surface text-muted hover:text-fg"}`;
+    `rounded-full border px-3 py-1 text-sm ${active ? "border-accent bg-accent-strong text-white" : "border-border bg-surface text-muted hover:text-fg"}`;
 
   return (
     <div className="space-y-4">

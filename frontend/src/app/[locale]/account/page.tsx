@@ -80,7 +80,7 @@ function Account() {
             maxLength={120}
             className="flex-1 rounded-md border border-border bg-surface px-3 py-2 text-sm"
           />
-          <button className="rounded-md bg-accent px-4 text-sm font-semibold text-white">{t("account.create")}</button>
+          <button className="rounded-md bg-accent-strong px-4 text-sm font-semibold text-white">{t("account.create")}</button>
         </form>
         {plans.data?.length === 0 && <p className="text-muted">{t("account.empty")}</p>}
         {plans.data?.map((p) => (
@@ -104,7 +104,7 @@ function Account() {
                 await signOut();
               })
             }
-            className="rounded-md border border-rose-500/50 px-3 py-1.5 text-rose-400"
+            className="rounded-md border border-rose-500/50 px-3 py-1.5 text-rose-700 dark:text-rose-400"
           >
             {t("account.deleteAccount")}
           </button>
@@ -128,7 +128,7 @@ function PlanCard({ plan, onChange, run }: { plan: PersonalPlan; onChange: () =>
         <h3 className="font-display text-xl font-bold">{plan.name}</h3>
         <p className="text-sm text-muted">
           {t("account.stats", { sessions: plan.sessions, hours: Math.round((plan.weekly_minutes / 60) * 10) / 10, rest: plan.rest_days })}
-          {plan.conflicts.length > 0 && <span className="ml-2 text-rose-400">{t("account.conflicts", { count: plan.conflicts.length })}</span>}
+          {plan.conflicts.length > 0 && <span className="ml-2 text-rose-700 dark:text-rose-400">{t("account.conflicts", { count: plan.conflicts.length })}</span>}
         </p>
       </header>
       <ol className="grid gap-2 sm:grid-cols-2 lg:grid-cols-7">
@@ -150,7 +150,7 @@ function PlanCard({ plan, onChange, run }: { plan: PersonalPlan; onChange: () =>
                   <Link href={`/gyms/${i.gym.slug}`} className="text-muted hover:text-fg">
                     {i.gym.name}
                   </Link>
-                  {!i.is_active && <div className="text-rose-400">{t("account.inactive")}</div>}
+                  {!i.is_active && <div className="text-rose-700 dark:text-rose-400">{t("account.inactive")}</div>}
                   <button
                     onClick={() => call(`/me/plans/${plan.id}/items/${i.item_id}`, { method: "DELETE" })}
                     className="block text-muted hover:text-rose-400"
@@ -179,7 +179,7 @@ function PlanCard({ plan, onChange, run }: { plan: PersonalPlan; onChange: () =>
           <button className="rounded border border-border px-2 py-1" onClick={() => call(`/me/plans/${plan.id}/calendar-token`, { method: "POST" })}>
             {t("account.rotate")}
           </button>
-          <button className="ml-auto rounded border border-rose-500/50 px-2 py-1 text-rose-400" onClick={() => call(`/me/plans/${plan.id}`, { method: "DELETE" })}>
+          <button className="ml-auto rounded border border-rose-500/50 px-2 py-1 text-rose-700 dark:text-rose-400" onClick={() => call(`/me/plans/${plan.id}`, { method: "DELETE" })}>
             {t("account.delete")}
           </button>
         </div>
@@ -239,7 +239,7 @@ function ClaimSection({ run }: { run: (fn: () => Promise<unknown>) => Promise<vo
           <span className="text-muted">{t("claimEvidence")}</span>
           <input type="url" value={form.evidence_url} onChange={(e) => setForm({ ...form, evidence_url: e.target.value })} className="w-full rounded-md border border-border bg-surface px-2 py-2" />
         </label>
-        <button className="justify-self-start rounded-md bg-accent px-4 py-2 font-semibold text-white">{t("claimSubmit")}</button>
+        <button className="justify-self-start rounded-md bg-accent-strong px-4 py-2 font-semibold text-white">{t("claimSubmit")}</button>
       </form>
     </section>
   );

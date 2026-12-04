@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { MapPin } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { api } from "@/lib/api";
-import { type AppLocale, sportName } from "@/lib/format";
+import { type AppLocale, sportName, textOn } from "@/lib/format";
 
 type Props = { params: Promise<{ locale: AppLocale }>; searchParams: Promise<{ q?: string }> };
 
@@ -56,7 +56,7 @@ export default async function GymsPage({ params, searchParams }: Props) {
             </ul>
             <div className="mt-3 flex flex-wrap gap-1">
               {g.sports.map((s) => (
-                <span key={s.slug} className="rounded px-2 py-0.5 text-xs text-white" style={{ background: s.color }}>
+                <span key={s.slug} className="rounded px-2 py-0.5 text-xs" style={{ background: s.color, color: textOn(s.color) }}>
                   {sportName(s, locale)}
                 </span>
               ))}

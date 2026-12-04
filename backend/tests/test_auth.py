@@ -41,3 +41,25 @@ def test_update_and_delete_me(client):
     assert client.delete("/api/v1/me", headers=h).status_code == 204
     # a new login re-provisions a clean profile
     assert client.get("/api/v1/me", headers=h).json()["locale"] == "hu"
+
+
+def test_parallel_first_login_does_not_fail(client, db, monkeypatch):
+    """Two concurrent first requests both see no user; the loser must not 500."""
+    from sqlalchemy.orm import Session
+
+    from app.modules.auth.models import User
+
+    h = auth("racer", "racer@example.com")
+    assert client.get("/api/v1/me", headers=h).status_code == 200
+    real_get = Session.get
+    calls = {"n": 0}
+
+    def stale_get(self, entity, ident, **kw):
+        if entity is User and calls["n"] == 0:
+            calls["n"] += 1
+            return None  # as if the other request had not committed yet
+        return real_get(self, entity, ident, **kw)
+
+    monkeypatch.setattr(Session, "get", stale_get)
+    r = client.get("/api/v1/me", headers=h)
+    assert r.status_code == 200 and r.json()["email"] == "racer@example.com"

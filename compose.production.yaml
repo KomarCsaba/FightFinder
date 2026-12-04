@@ -1,0 +1,28 @@
+# docker compose -f compose.yaml -f compose.production.yaml up -d
+services:
+  db:
+    ports: []
+    restart: unless-stopped
+  api:
+    ports: []
+    restart: unless-stopped
+  web:
+    ports: []
+    restart: unless-stopped
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN}
+    volumes:
+      - ./infrastructure/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on:
+      - web
+      - api
+
+volumes:
+  caddy_data:

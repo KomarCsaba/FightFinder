@@ -1,0 +1,42 @@
+# Local development stack:  docker compose up --build
+# then seed once:           docker compose exec api python -m app.seed
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: fightfinder
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fightfinder}
+      POSTGRES_DB: fightfinder
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fightfinder"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+      additional_contexts:
+        data: ./data
+    environment:
+      FF_DATABASE_URL: postgresql+psycopg://fightfinder:${POSTGRES_PASSWORD:-fightfinder}@db:5432/fightfinder
+      FF_CORS_ORIGINS: '["http://localhost:3000"]'
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  web:
+    build: ./frontend
+    environment:
+      API_URL: http://api:8000
+      SITE_URL: ${SITE_URL:-http://localhost:3000}
+    depends_on:
+      - api
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:

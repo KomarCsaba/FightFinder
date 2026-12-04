@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_USER: fightfinder
+          POSTGRES_PASSWORD: fightfinder
+          POSTGRES_DB: fightfinder
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U fightfinder" --health-interval 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      FF_DATABASE_URL: postgresql+psycopg://fightfinder:fightfinder@localhost:5432/fightfinder
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff check app tests migrations
+      - run: ruff format --check app tests migrations
+      - name: Tests (SQLite)
+        run: pytest
+      - name: Migrations apply cleanly and match models
+        run: |
+          alembic upgrade head
+          alembic check
+          python -m app.seed
+          alembic downgrade base
+      - name: Tests (PostgreSQL)
+        run: pytest
+        env:
+          FF_TEST_DATABASE_URL: postgresql+psycopg://fightfinder:fightfinder@localhost:5432/fightfinder
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

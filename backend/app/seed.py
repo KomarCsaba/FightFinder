@@ -7,6 +7,7 @@ Idempotent: existing rows (matched by slug) are left untouched.
 
 import argparse
 import json
+import os
 from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -25,7 +26,9 @@ from app.modules.quality.models import DataSource
 from app.modules.schedules.models import ClassTemplate, LocationClosure
 from app.modules.sports.models import Sport, SportAlias, SportCategory
 
-DEFAULT_DIR = Path(__file__).resolve().parents[2] / "data" / "seed"
+DEFAULT_DIR = Path(
+    os.environ.get("FF_SEED_DIR", Path(__file__).resolve().parents[2] / "data" / "seed")
+)
 
 
 def seed_geography(db: Session, data: dict) -> None:

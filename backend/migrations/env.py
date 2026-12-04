@@ -15,6 +15,10 @@ URL = get_settings().database_url
 
 
 def include_object(obj, name, type_, reflected, compare_to):
+    # Tables that exist in the database but were never part of this app (e.g. the
+    # PostGIS image's TIGER geocoder and topology tables) are not ours to manage.
+    if type_ == "table" and reflected and compare_to is None:
+        return False
     # Hand-written PostgreSQL-only indexes (pg_trgm) are not in the ORM metadata.
     return not (type_ == "index" and name and name.endswith("_trgm"))
 

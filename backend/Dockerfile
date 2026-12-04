@@ -1,7 +1,9 @@
 FROM python:3.13-slim AS base
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 FF_SEED_DIR=/data/seed
 WORKDIR /app
-RUN useradd --create-home --uid 10001 app
+# security updates for the base image's system packages
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/* \
+ && useradd --create-home --uid 10001 app
 
 COPY pyproject.toml ./
 COPY app ./app
@@ -12,6 +14,8 @@ COPY --from=data seed /data/seed
 
 # API, worker and beat
 FROM base AS app
+# the running API needs no installer; pip also carries its own vendored libraries
+RUN pip uninstall -y pip setuptools wheel || true
 USER app
 EXPOSE 8000
 HEALTHCHECK CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz')"

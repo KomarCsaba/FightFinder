@@ -95,6 +95,16 @@ def _template_to_normalized(t: ClassTemplate) -> NormalizedClass:
 def run_source(
     db: Session, source: DataSource, adapter: Adapter, content: bytes | None = None
 ) -> PipelineReport:
+    report = _run(db, source, adapter, content)
+    source.last_status = report.status
+    source.last_report = {**report.__dict__, "errors": report.errors[:50]}
+    db.commit()
+    return report
+
+
+def _run(
+    db: Session, source: DataSource, adapter: Adapter, content: bytes | None
+) -> PipelineReport:
     report = PipelineReport(source_id=source.id)
     now = datetime.now(BUDAPEST)
     if not source.usage_permitted:

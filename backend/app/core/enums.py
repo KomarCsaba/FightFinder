@@ -60,3 +60,22 @@ class SourceKind(StrEnum):
     API = "api"
     OWNER = "owner"
     MANUAL = "manual"
+
+
+class UserRole(StrEnum):
+    """Global role. Gym ownership is NOT a global role – see GymMember."""
+
+    USER = "user"
+    MODERATOR = "moderator"
+    ADMIN = "admin"
+
+
+class GymMemberRole(StrEnum):
+    OWNER = "owner"
+    MANAGER = "manager"
+
+
+class ReviewStatus(StrEnum):
+    PENDING = "pending"
+    APPROVED = "approved"
+    REJECTED = "rejected"

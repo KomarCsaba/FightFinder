@@ -23,6 +23,8 @@ class DataSource(TimestampMixin, Base):
     last_hash: Mapped[str | None] = mapped_column(String(64))
     last_fetched_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     last_success_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    last_status: Mapped[str | None] = mapped_column(String(20))  # PipelineReport.status
+    last_report: Mapped[dict | None] = mapped_column(JSON)
     notes: Mapped[str | None] = mapped_column(Text)
 
 
@@ -54,6 +56,8 @@ class ChangeRequest(TimestampMixin, Base):
     payload: Mapped[dict] = mapped_column(JSON)
     status: Mapped[str] = mapped_column(String(20), default="pending", index=True)
     reason: Mapped[str | None] = mapped_column(Text)
+    reviewed_by: Mapped[str | None] = mapped_column(ForeignKey("users.id"))
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class DataReport(TimestampMixin, Base):
@@ -70,3 +74,4 @@ class DataReport(TimestampMixin, Base):
     message: Mapped[str] = mapped_column(Text)
     contact_email: Mapped[str | None] = mapped_column(String(200))
     status: Mapped[str] = mapped_column(String(20), default="open", index=True)
+    resolution_note: Mapped[str | None] = mapped_column(Text)

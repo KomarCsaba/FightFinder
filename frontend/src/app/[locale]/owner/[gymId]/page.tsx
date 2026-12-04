@@ -8,8 +8,9 @@ import { useAuth } from "@/lib/auth/provider";
 import { apiFetch, HttpError, useApi } from "@/lib/auth/client-api";
 import type { OwnerClass, OwnerGym } from "@/lib/account-types";
 import type { SportCategory } from "@/lib/types";
-import { type AppLocale, formatHuf, hhmm, sportName } from "@/lib/format";
+import { type AppLocale, hhmm, sportName } from "@/lib/format";
 import { VerificationBadge } from "@/components/badges";
+import { EmbedSnippet, Prices } from "./prices";
 import { ErrorNote, RequireAuth } from "@/components/require-auth";
 import type { VerificationStatus } from "@/lib/types";
 
@@ -141,20 +142,9 @@ function Dashboard({ gymId }: { gymId: number }) {
         <Closures gym={g} call={call} />
       </section>
 
-      <section className="space-y-2">
-        <h2 className="font-display text-2xl font-bold uppercase">{t("owner.prices")}</h2>
-        <ul className="max-w-xl text-sm">
-          {g.plans.map((p) => (
-            <li key={p.id} className="flex justify-between border-b border-border py-1.5">
-              <span>
-                {p.name} <span className="text-xs text-muted">{t(`gyms.kinds.${p.kind}`)}</span>
-              </span>
-              <span className="font-semibold">{formatHuf(p.price_huf, locale)}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="text-xs text-muted">{t("owner.widget")}</p>
-      </section>
+      <Prices gym={g} call={call} />
+
+      <EmbedSnippet slug={g.slug} />
     </div>
   );
 }

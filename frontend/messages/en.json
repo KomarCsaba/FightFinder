@@ -276,7 +276,6 @@
     "level": "Level",
     "coach": "Coach",
     "prices": "Prices & memberships",
-    "widget": "Embeddable schedule widget for your own website – coming soon.",
     "publicPage": "Public page"
   },
   "admin": {
@@ -367,5 +366,51 @@
       "text": "Plain text",
       "none": "not configured"
     }
+  },
+  "landing": {
+    "sports": "Sports",
+    "description": "{sport} in Budapest {district}: {classes} regular classes at {gyms} gyms, with day-accurate timetables and verified data.",
+    "intro": "In {district} you'll find {classes} regular {sport} classes at {gyms} gyms. Timetables are updated daily and cancellations are marked.",
+    "search": "Detailed search with filters",
+    "gyms": "Gyms",
+    "thisWeek": "Classes in the next 7 days",
+    "noneThisWeek": "No classes announced for the next week.",
+    "otherDistricts": "{sport} in other districts",
+    "byDistrict": "By district"
+  },
+  "embed": {
+    "prev": "Previous week",
+    "next": "Next week",
+    "cancelled": "Cancelled",
+    "changed": "Changed",
+    "poweredBy": "Timetable by",
+    "title": "Embed the timetable on your website",
+    "intro": "Paste this code into the gym's website. The timetable always shows the current FightFinder data, including cancellations.",
+    "copy": "Copy code",
+    "copied": "Copied",
+    "preview": "Preview",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "prices": {
+    "title": "Prices and passes",
+    "intro": "Visitors see prices in search and the planner; they are also used to compute the cheapest combination of passes.",
+    "name": "Name",
+    "namePlaceholder": "e.g. 8-class pass",
+    "kind": "Type",
+    "price": "Price (HUF)",
+    "sessions": "Number of classes",
+    "validity": "Valid for (days)",
+    "student": "Student price",
+    "add": "Add",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteConfirm": "Delete {name}?",
+    "new": "+ New price or pass",
+    "sessionsShort": "{count, plural, one {# class} other {# classes}}",
+    "daysShort": "{count} days",
+    "studentShort": "student"
   }
 }

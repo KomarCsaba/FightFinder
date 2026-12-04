@@ -64,7 +64,7 @@ export interface OwnerGym {
   classes: OwnerClass[];
   exceptions: { id: number; template_id: number; date: string; kind: string; reason: string | null; new_start_time: string | null; new_end_time: string | null }[];
   closures: { id: number; location_id: number; start_date: string; end_date: string; reason: string | null }[];
-  plans: { id: number; name: string; kind: string; price_huf: string; sessions: number | null; validity_days: number | null }[];
+  plans: OwnerPlan[];
   pending_changes: number;
   open_reports: number;
   stats: { weekly_classes: number; needs_attention: number };
@@ -91,4 +91,15 @@ export interface NotificationSettings {
   owner_reminders: boolean;
   push_available: boolean;
   push_devices: number;
+}
+
+export interface OwnerPlan {
+  id: number;
+  name: string;
+  kind: "drop_in" | "pass" | "unlimited";
+  price_huf: string;
+  sessions: number | null;
+  validity_days: number | null;
+  is_student: boolean;
+  sport_slugs: string[];
 }

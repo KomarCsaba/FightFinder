@@ -34,10 +34,18 @@ export default async function SportPage({ params }: Props) {
   const t = await getTranslations("sports");
   const sport = await load(slug);
   const today = budapestNow().date;
-  const [classes, gyms] = await Promise.all([
+  const [classes, gyms, index, districts] = await Promise.all([
     api.classes({ sports: [slug], date_from: today, date_to: addDays(today, 6), limit: 12 }),
     api.gyms({ sport: slug }),
+    api.seoIndex(),
+    api.districts(),
   ]);
+  const tl = await getTranslations("landing");
+  const byDistrict = index.landing_pages
+    .filter((p) => p.sport === slug && p.district)
+    .map((p) => ({ ...p, d: districts.find((x) => x.slug === p.district) }))
+    .filter((p) => p.d)
+    .sort((a, b) => (a.d!.number ?? 99) - (b.d!.number ?? 99));
   return (
     <div className="space-y-8">
       <header className="space-y-2 border-l-8 pl-4" style={{ borderLeftColor: sport.color }}>
@@ -69,6 +77,20 @@ export default async function SportPage({ params }: Props) {
           ))}
         </ul>
       </section>
+      {byDistrict.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="font-display text-2xl font-bold uppercase">{tl("byDistrict")}</h2>
+          <ul className="flex flex-wrap gap-2">
+            {byDistrict.map((p) => (
+              <li key={p.district}>
+                <Link href={`/budapest/${slug}/${p.district}`} className="block rounded-md border border-border px-3 py-1.5 text-sm hover:border-accent">
+                  {locale === "hu" ? p.d!.name_hu : p.d!.name_en} <span className="text-muted">({p.classes})</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

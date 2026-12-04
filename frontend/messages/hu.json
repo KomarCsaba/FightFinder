@@ -276,7 +276,6 @@
     "level": "Szint",
     "coach": "Edző",
     "prices": "Árak és bérletek",
-    "widget": "Beágyazható órarend a saját weboldaladra – hamarosan.",
     "publicPage": "Nyilvános oldal"
   },
   "admin": {
@@ -367,5 +366,51 @@
       "text": "Egyszerű szöveg",
       "none": "nincs beállítva"
     }
+  },
+  "landing": {
+    "sports": "Sportágak",
+    "description": "{sport} Budapest {district}: {classes} rendszeres edzés {gyms} teremben, napra pontos órarenddel, ellenőrzött adatokkal.",
+    "intro": "{district} területén {gyms} teremben összesen {classes} rendszeres {sport} edzést találsz. Az órarend naponta frissül, az elmaradó edzéseket jelöljük.",
+    "search": "Részletes keresés szűrőkkel",
+    "gyms": "Termek",
+    "thisWeek": "Edzések a következő 7 napban",
+    "noneThisWeek": "A következő héten nincs meghirdetett edzés.",
+    "otherDistricts": "{sport} más kerületekben",
+    "byDistrict": "Kerületek szerint"
+  },
+  "embed": {
+    "prev": "Előző hét",
+    "next": "Következő hét",
+    "cancelled": "Elmarad",
+    "changed": "Változás",
+    "poweredBy": "Órarend:",
+    "title": "Órarend beágyazása a saját weboldaladba",
+    "intro": "Másold be ezt a kódot a terem weboldalába. Az órarend mindig a FightFinderben lévő aktuális adatokat mutatja, az elmaradó edzésekkel együtt.",
+    "copy": "Kód másolása",
+    "copied": "Másolva",
+    "preview": "Előnézet",
+    "light": "Világos",
+    "dark": "Sötét"
+  },
+  "prices": {
+    "title": "Árak és bérletek",
+    "intro": "Az árakat a látogatók a keresőben és a tervezőben látják, a legolcsóbb bérletkombináció számításához is ezeket használjuk.",
+    "name": "Megnevezés",
+    "namePlaceholder": "pl. 8 alkalmas bérlet",
+    "kind": "Típus",
+    "price": "Ár (Ft)",
+    "sessions": "Alkalmak száma",
+    "validity": "Érvényesség (nap)",
+    "student": "Diákár",
+    "add": "Hozzáadás",
+    "save": "Mentés",
+    "cancel": "Mégse",
+    "edit": "Szerkesztés",
+    "delete": "Törlés",
+    "deleteConfirm": "Törlöd: {name}?",
+    "new": "+ Új ár vagy bérlet",
+    "sessionsShort": "{count} alkalom",
+    "daysShort": "{count} nap",
+    "studentShort": "diák"
   }
 }

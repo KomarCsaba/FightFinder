@@ -15,6 +15,7 @@ from app.modules.pricing.router import router as pricing
 from app.modules.quality.router import router as quality
 from app.modules.routing.router import router as routing
 from app.modules.schedules.router import router as schedules
+from app.modules.seo.router import router as seo
 from app.modules.sports.router import router as sports
 
 
@@ -47,6 +48,7 @@ def create_app() -> FastAPI:
         notifications,
         owner,
         admin,
+        seo,
     ):
         v1.include_router(r)
     app.include_router(v1)

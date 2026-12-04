@@ -179,3 +179,9 @@ export interface MapPoint {
   longitude: number;
   sports: SportRef[];
 }
+
+export interface SeoIndex {
+  landing_pages: { sport: string; district: string | null; classes: number; gyms: number }[];
+  gyms: { slug: string; updated_at: string | null }[];
+  sports: string[];
+}

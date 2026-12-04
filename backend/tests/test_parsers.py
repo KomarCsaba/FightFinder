@@ -1,5 +1,6 @@
 import base64
 import http.server
+import re
 import shutil
 import threading
 from functools import partial
@@ -29,9 +30,11 @@ CHROMIUM = Path("/opt/pw-browsers/chromium")
 
 
 def _summary(raw):
-    return sorted(
-        (r.day.lower()[:3], r.time_range.replace(".", ":").replace("–", "-")[:11]) for r in raw
-    )
+    # OCR may read the hyphen as an en or em dash depending on the Tesseract build
+    def tr(s: str) -> str:
+        return re.sub("[–—]", "-", s.replace(".", ":"))[:11]
+
+    return sorted((r.day.lower()[:3], tr(r.time_range)) for r in raw)
 
 
 EXPECTED_TEXT = [

@@ -19,6 +19,17 @@ class Settings(BaseSettings):
     admin_emails: list[str] = []
     # Public base URL for links in calendar feeds
     public_api_url: str = "http://localhost:8000"
+    # Public web app URL (links in e-mails and push notifications)
+    public_web_url: str = "http://localhost:3000"
+    # Background jobs. Without a broker, notifications are delivered in-process.
+    redis_url: str | None = None
+    # E-mail: "auto" uses Resend when FF_RESEND_API_KEY is set, otherwise logs messages.
+    email_backend: str = "auto"  # auto | resend | console | memory
+    resend_api_key: str | None = None
+    email_from: str = "FightFinder <noreply@fightfinder.hu>"
+    # Web Push (VAPID). Generate with `python -m app.modules.notifications.vapid`.
+    vapid_private_key: str | None = None
+    vapid_subject: str | None = None
     # Collector politeness defaults
     collector_user_agent: str = "FightFinderBot/0.1 (+https://fightfinder.hu/bot)"
     collector_timeout_seconds: float = 15.0

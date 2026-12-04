@@ -294,5 +294,23 @@
     "byStatus": "Classes by verification status",
     "failingSources": "Failing sources",
     "pendingClaims": "Pending claims"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "bellUnread": "Notifications ({count} unread)",
+    "unread": "Unread",
+    "markAll": "Mark all as read",
+    "empty": "No notifications. We'll tell you when a saved class is cancelled or changes.",
+    "settings": "Settings",
+    "settingsIntro": "You are notified when a class in one of your training plans is cancelled, moves, is discontinued, or the gym is closed.",
+    "email": "E-mail notifications",
+    "push": "Push notifications",
+    "ownerReminders": "Weekly reminder to confirm the timetable (gym managers)",
+    "pushEnableDevice": "Turn on push on this device",
+    "pushDisableDevice": "Turn off push on this device",
+    "pushDevices": "{count, plural, one {# device} other {# devices}} receive push notifications",
+    "pushDenied": "The browser blocked notifications. You can change this in the site settings.",
+    "pushUnsupported": "This browser does not support push notifications. On iPhone, add FightFinder to your home screen first.",
+    "pushNotConfigured": "Push notifications are not configured on this server yet."
   }
 }

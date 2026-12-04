@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, joinedload
 
+import app.collectors.adapters  # noqa: F401  (registers adapters)
 from app.collectors.base import REGISTRY
 from app.core.enums import GymMemberRole, ReviewStatus, UserRole, VerificationStatus
 from app.core.schemas import ApiModel
@@ -17,6 +18,12 @@ from app.database.session import get_db
 from app.modules.auth.deps import audit, require_role
 from app.modules.auth.models import AuditLog, GymClaim, GymMember, User
 from app.modules.gyms.models import Gym
+from app.modules.notifications.service import (
+    dispatch,
+    notify_removed,
+    notify_template_change,
+    snapshot,
+)
 from app.modules.quality.models import ChangeRequest, DataReport, DataSource
 from app.modules.schedules.models import ClassTemplate
 
@@ -142,6 +149,7 @@ def approve_change(
     t = db.get(ClassTemplate, cr.class_template_id) if cr.class_template_id else None
     if t is None:
         raise HTTPException(409, "Class no longer exists")
+    before = snapshot(t)
     if cr.action == "deactivate":
         t.is_active = False
     elif cr.action == "update":
@@ -159,7 +167,13 @@ def approve_change(
     audit(
         db, user, "change.approve", "change_request", cr.id, {"note": body.note if body else None}
     )
+    db.flush()
+    if cr.action == "deactivate":
+        notify_removed(db, [t.id])
+    else:
+        notify_template_change(db, t, before)
     db.commit()
+    dispatch(db)
     return _cr_out(db, cr)
 
 

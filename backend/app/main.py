@@ -7,6 +7,7 @@ from app.modules.admin.router import router as admin
 from app.modules.auth.router import router as account
 from app.modules.geography.router import router as geography
 from app.modules.gyms.router import router as gyms
+from app.modules.notifications.router import router as notifications
 from app.modules.optimizer.router import router as planner
 from app.modules.owner.router import router as owner
 from app.modules.planner.router import router as personal_plans
@@ -43,6 +44,7 @@ def create_app() -> FastAPI:
         quality,
         account,
         personal_plans,
+        notifications,
         owner,
         admin,
     ):

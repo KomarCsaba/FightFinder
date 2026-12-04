@@ -15,6 +15,14 @@ from app.modules.auth.deps import audit, current_user, ensure_gym_access
 from app.modules.auth.models import GymMember, User
 from app.modules.gyms.models import Gym, GymLocation
 from app.modules.gyms.schemas import LocationOut, PlanOut
+from app.modules.notifications.service import (
+    dispatch,
+    notify_closure,
+    notify_exception,
+    notify_removed,
+    notify_template_change,
+    snapshot,
+)
 from app.modules.owner.schemas import (
     ClassCreate,
     ClassPatch,
@@ -222,6 +230,7 @@ def update_class(
     end = changes.get("end_time", t.end_time)
     if end <= start:
         raise HTTPException(422, "end_time must be after start_time")
+    before = snapshot(t)
     for k, v in changes.items():
         setattr(t, k, v)
     t.is_active = True
@@ -234,7 +243,10 @@ def update_class(
         class_id,
         body.model_dump(mode="json", exclude_unset=True),
     )
+    db.flush()
+    notify_template_change(db, t, before, actor_id=user.id)
     db.commit()
+    dispatch(db)
     db.expire_all()
     return _class_out(_template(db, user, class_id))
 
@@ -270,9 +282,13 @@ def deactivate_class(
 ):
     """Soft delete: history, saved plans and audit references stay intact."""
     t = _template(db, user, class_id)
+    was_active = t.is_active
     t.is_active = False
     audit(db, user, "class.deactivate", "class", class_id)
+    if was_active:
+        notify_removed(db, [t.id], actor_id=user.id)
     db.commit()
+    dispatch(db)
 
 
 @router.post("/classes/{class_id}/exceptions", response_model=ExceptionOut, status_code=201)
@@ -307,7 +323,19 @@ def add_exception(
         raise HTTPException(422, "end must be after start")
     db.flush()
     audit(db, user, f"exception.{body.kind}", "class", class_id, body.model_dump(mode="json"))
+    notify_exception(
+        db,
+        t,
+        body.date,
+        body.kind,
+        reason=body.reason,
+        new_start=ex.new_start_time,
+        new_end=ex.new_end_time,
+        new_coach=ex.new_coach_name,
+        actor_id=user.id,
+    )
     db.commit()
+    dispatch(db)
     return ExceptionOut.model_validate(ex)
 
 
@@ -329,12 +357,15 @@ def add_closure(
     gym_id: int, body: ClosureIn, user: User = Depends(current_user), db: Session = Depends(get_db)
 ):
     ensure_gym_access(db, user, gym_id)
-    _location(db, gym_id, body.location_id)
+    loc = _location(db, gym_id, body.location_id)
     c = LocationClosure(**body.model_dump())
     db.add(c)
     db.flush()
     audit(db, user, "closure.create", "location", body.location_id, body.model_dump(mode="json"))
+    if c.end_date >= now_local().date():
+        notify_closure(db, loc, c.start_date, c.end_date, c.reason, actor_id=user.id)
     db.commit()
+    dispatch(db)
     return ClosureOut.model_validate(c)
 
 

@@ -6,6 +6,7 @@ import { Link } from "@/i18n/routing";
 import { useAuth } from "@/lib/auth/provider";
 import { useApi } from "@/lib/auth/client-api";
 import type { Me } from "@/lib/account-types";
+import { NotificationBell } from "./notification-bell";
 
 export function AuthNav() {
   const t = useTranslations("auth");
@@ -22,6 +23,7 @@ export function AuthNav() {
   const link = "inline-flex items-center gap-1 text-sm text-muted hover:text-fg";
   return (
     <div className="flex items-center gap-4">
+      <NotificationBell />
       {me && me.role !== "user" && (
         <Link href="/admin" className={link}>
           <ShieldCheck size={16} aria-hidden /> <span className="hidden sm:inline">{t("admin")}</span>

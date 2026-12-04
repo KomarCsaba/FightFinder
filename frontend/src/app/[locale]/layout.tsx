@@ -1,15 +1,18 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { MobileNav, SiteHeader } from "@/components/site-header";
 import { AuthProvider } from "@/lib/auth/provider";
+import { PwaRegister } from "@/components/pwa-register";
 import "../globals.css";
 
 // Pages render per request (the API need not be reachable at build time); API responses
 // are still cached via fetch `revalidate` in src/lib/api.ts.
 export const dynamic = "force-dynamic";
+
+export const viewport: Viewport = { themeColor: "#0b0d10" };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -19,6 +22,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: t("description"),
     metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
     alternates: { languages: { hu: "/hu", en: "/en" } },
+    applicationName: "FightFinder",
+    appleWebApp: { capable: true, title: "FightFinder", statusBarStyle: "black-translucent" },
+    icons: { apple: "/icons/apple-touch-icon.png" },
     openGraph: { siteName: "FightFinder", locale: locale === "hu" ? "hu_HU" : "en_GB" },
   };
 }
@@ -52,6 +58,7 @@ export default async function LocaleLayout({
           </footer>
           <MobileNav />
           </AuthProvider>
+          <PwaRegister />
         </NextIntlClientProvider>
       </body>
     </html>

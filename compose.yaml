@@ -14,23 +14,75 @@ services:
       interval: 5s
       retries: 10
 
-  api:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+  api: &api
     build:
       context: ./backend
+      target: app
       additional_contexts:
         data: ./data
-    environment:
+    environment: &api-env
       FF_DATABASE_URL: postgresql+psycopg://fightfinder:${POSTGRES_PASSWORD:-fightfinder}@db:5432/fightfinder
+      FF_REDIS_URL: redis://redis:6379/0
       FF_CORS_ORIGINS: '["http://localhost:3000"]'
       FF_JWT_SECRET: ${FF_JWT_SECRET:-}
       FF_JWT_JWKS_URL: ${FF_JWT_JWKS_URL:-}
       FF_ADMIN_EMAILS: ${FF_ADMIN_EMAILS:-[]}
       FF_PUBLIC_API_URL: ${SITE_URL:-http://localhost:3000}
+      FF_PUBLIC_WEB_URL: ${SITE_URL:-http://localhost:3000}
+      FF_RESEND_API_KEY: ${FF_RESEND_API_KEY:-}
+      FF_EMAIL_FROM: ${FF_EMAIL_FROM:-FightFinder <noreply@fightfinder.hu>}
+      FF_VAPID_PRIVATE_KEY: ${FF_VAPID_PRIVATE_KEY:-}
+      FF_VAPID_SUBJECT: ${FF_VAPID_SUBJECT:-}
+      FF_OTP_URL: ${FF_OTP_URL:-}
     depends_on:
       db:
         condition: service_healthy
+      redis:
+        condition: service_healthy
     ports:
       - "8000:8000"
+
+  # Background jobs: notification delivery, nightly staleness check, owner reminders.
+  worker:
+    <<: *api
+    command: ["celery", "-A", "app.worker", "worker", "-Q", "default", "--concurrency", "2"]
+    ports: []
+    healthcheck:
+      disable: true
+
+  beat:
+    <<: *api
+    command: ["celery", "-A", "app.worker", "beat", "--schedule", "/tmp/celerybeat-schedule"]
+    ports: []
+    healthcheck:
+      disable: true
+
+  # Data collection runs in its own container and image (Playwright, Tesseract) with
+  # only the database and broker credentials – no auth, e-mail or push secrets.
+  collector:
+    build:
+      context: ./backend
+      target: collector
+      additional_contexts:
+        data: ./data
+    command: ["celery", "-A", "app.worker", "worker", "-Q", "collect", "--concurrency", "1"]
+    environment:
+      FF_DATABASE_URL: postgresql+psycopg://fightfinder:${POSTGRES_PASSWORD:-fightfinder}@db:5432/fightfinder
+      FF_REDIS_URL: redis://redis:6379/0
+      FF_PUBLIC_WEB_URL: ${SITE_URL:-http://localhost:3000}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
 
   web:
     build:

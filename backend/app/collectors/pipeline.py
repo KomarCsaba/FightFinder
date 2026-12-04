@@ -26,6 +26,7 @@ from app.collectors.validator import validate
 from app.core.enums import VerificationStatus
 from app.core.timeutil import BUDAPEST
 from app.modules.gyms.models import GymLocation
+from app.modules.notifications.service import dispatch, notify_template_change, snapshot
 from app.modules.quality.models import ChangeRequest, DataSource, SourceVersion
 from app.modules.schedules.models import ClassTemplate
 from app.modules.sports.models import Sport, SportAlias
@@ -99,6 +100,8 @@ def run_source(
     source.last_status = report.status
     source.last_report = {**report.__dict__, "errors": report.errors[:50]}
     db.commit()
+    if report.updated:
+        dispatch(db)
     return report
 
 
@@ -215,9 +218,11 @@ def _run(
             )
             report.queued_for_review += 1
             continue
+        before = snapshot(t)
         t.end_time, t.title, t.level = c.end_time, c.title, c.level
         t.training_type, t.coach_name, t.age_group = c.training_type, c.coach_name, c.age_group
         t.verification_status, t.last_verified_at = VerificationStatus.SOURCE_VERIFIED, now
+        notify_template_change(db, t, before)
         report.updated += 1
 
     for e in d.unchanged:

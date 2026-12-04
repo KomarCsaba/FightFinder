@@ -294,5 +294,23 @@
     "byStatus": "Edzések ellenőrzési állapot szerint",
     "failingSources": "Hibás forrás",
     "pendingClaims": "Függő igénylés"
+  },
+  "notifications": {
+    "title": "Értesítések",
+    "bellUnread": "Értesítések ({count} olvasatlan)",
+    "unread": "Olvasatlan",
+    "markAll": "Mind olvasott",
+    "empty": "Nincs értesítésed. Szólunk, ha egy mentett edzésed elmarad vagy megváltozik.",
+    "settings": "Beállítások",
+    "settingsIntro": "Értesítést akkor kapsz, ha egy edzéstervedben szereplő óra elmarad, időpontja megváltozik, megszűnik, vagy a terem zárva tart.",
+    "email": "E-mail értesítés",
+    "push": "Push értesítés",
+    "ownerReminders": "Heti emlékeztető az órarend megerősítésére (teremkezelőknek)",
+    "pushEnableDevice": "Push bekapcsolása ezen az eszközön",
+    "pushDisableDevice": "Push kikapcsolása ezen az eszközön",
+    "pushDevices": "{count, plural, one {# eszköz} other {# eszköz}} kap push értesítést",
+    "pushDenied": "A böngésző nem engedélyezte az értesítéseket. A webhely beállításaiban módosíthatod.",
+    "pushUnsupported": "Ez a böngésző nem támogatja a push értesítéseket. iPhone-on előbb add hozzá a FightFindert a kezdőképernyőhöz.",
+    "pushNotConfigured": "A push értesítés még nincs beállítva ezen a szerveren."
   }
 }

@@ -10,7 +10,8 @@
     "sports": "Sports",
     "planner": "Planner",
     "search": "Search",
-    "language": "Magyar"
+    "language": "Magyar",
+    "map": "Map"
   },
   "home": {
     "kicker": "Budapest / Hungary",
@@ -128,7 +129,8 @@
       "drop_in": "Drop-in",
       "pass": "Class pass",
       "unlimited": "Unlimited"
-    }
+    },
+    "showMap": "On the map"
   },
   "sports": {
     "title": "Sports",
@@ -312,5 +314,15 @@
     "pushDenied": "The browser blocked notifications. You can change this in the site settings.",
     "pushUnsupported": "This browser does not support push notifications. On iPhone, add FightFinder to your home screen first.",
     "pushNotConfigured": "Push notifications are not configured on this server yet."
+  },
+  "map": {
+    "title": "Map",
+    "intro": "Combat sports gyms in Budapest on a map. Click a point for details.",
+    "filter": "Sport filter",
+    "all": "All",
+    "nearMe": "Near me",
+    "open": "Gym details",
+    "count": "{count, plural, one {# location} other {# locations}}",
+    "tilesFailed": "The base map can't be loaded right now; the locations are listed below."
   }
 }

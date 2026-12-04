@@ -10,7 +10,8 @@
     "sports": "Sportágak",
     "planner": "Tervező",
     "search": "Keresés",
-    "language": "English"
+    "language": "English",
+    "map": "Térkép"
   },
   "home": {
     "kicker": "Budapest / Hungary",
@@ -128,7 +129,8 @@
       "drop_in": "Alkalmi",
       "pass": "Többalkalmas",
       "unlimited": "Korlátlan"
-    }
+    },
+    "showMap": "Térképen"
   },
   "sports": {
     "title": "Sportágak",
@@ -312,5 +314,15 @@
     "pushDenied": "A böngésző nem engedélyezte az értesítéseket. A webhely beállításaiban módosíthatod.",
     "pushUnsupported": "Ez a böngésző nem támogatja a push értesítéseket. iPhone-on előbb add hozzá a FightFindert a kezdőképernyőhöz.",
     "pushNotConfigured": "A push értesítés még nincs beállítva ezen a szerveren."
+  },
+  "map": {
+    "title": "Térkép",
+    "intro": "Budapesti küzdősporttermek térképen. Kattints egy pontra a részletekért.",
+    "filter": "Sportág szűrő",
+    "all": "Mind",
+    "nearMe": "Közelemben",
+    "open": "Terem adatai",
+    "count": "{count} helyszín",
+    "tilesFailed": "A háttértérkép most nem tölthető be, a helyszínek alább listában is láthatók."
   }
 }

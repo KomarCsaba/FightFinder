@@ -84,6 +84,25 @@ services:
       redis:
         condition: service_healthy
 
+  # Optional public-transport router; see infrastructure/otp/README.md
+  otp-build:
+    profiles: ["otp"]
+    image: opentripplanner/opentripplanner:2.6.0
+    command: ["--build", "--save"]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xmx6g
+    volumes:
+      - ./infrastructure/otp/data:/var/opentripplanner
+
+  otp:
+    profiles: ["otp"]
+    image: opentripplanner/opentripplanner:2.6.0
+    command: ["--load", "--serve"]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xmx3g
+    volumes:
+      - ./infrastructure/otp/data:/var/opentripplanner
+
   web:
     build:
       context: ./frontend
@@ -93,6 +112,7 @@ services:
     environment:
       API_URL: http://api:8000
       SITE_URL: ${SITE_URL:-http://localhost:3000}
+      MAP_STYLE_URL: ${MAP_STYLE_URL:-https://tiles.openfreemap.org/styles/liberty}
     depends_on:
       - api
     ports:

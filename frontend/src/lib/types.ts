@@ -168,3 +168,14 @@ export interface PlanVariant {
     end_time: string;
   }[];
 }
+
+export interface MapPoint {
+  location_id: number;
+  gym_slug: string;
+  gym_name: string;
+  location_name: string;
+  address: string;
+  latitude: number;
+  longitude: number;
+  sports: SportRef[];
+}

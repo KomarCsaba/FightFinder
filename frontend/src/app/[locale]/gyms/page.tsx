@@ -22,6 +22,10 @@ export default async function GymsPage({ params, searchParams }: Props) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="font-display text-4xl font-bold uppercase">{t("title")}</h1>
+        <div className="flex items-center gap-3">
+        <Link href="/map" className="inline-flex items-center gap-1 rounded-md border border-border px-3 py-2 text-sm">
+          <MapPin size={14} aria-hidden /> {t("showMap")}
+        </Link>
         <form role="search">
           <input
             name="q"
@@ -31,6 +35,7 @@ export default async function GymsPage({ params, searchParams }: Props) {
             className="rounded-md border border-border bg-surface px-3 py-2 text-sm"
           />
         </form>
+        </div>
       </div>
       <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {gyms.map((g) => (

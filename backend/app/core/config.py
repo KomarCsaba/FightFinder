@@ -30,6 +30,8 @@ class Settings(BaseSettings):
     # Web Push (VAPID). Generate with `python -m app.modules.notifications.vapid`.
     vapid_private_key: str | None = None
     vapid_subject: str | None = None
+    # OpenTripPlanner GraphQL endpoint, e.g. http://otp:8080/otp/gtfs/v1
+    otp_url: str | None = None
     # Collector politeness defaults
     collector_user_agent: str = "FightFinderBot/0.1 (+https://fightfinder.hu/bot)"
     collector_timeout_seconds: float = 15.0

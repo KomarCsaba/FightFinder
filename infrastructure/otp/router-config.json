@@ -1,0 +1,8 @@
+{
+  "routingDefaults": {
+    "walkSpeed": 1.3,
+    "numItineraries": 3,
+    "searchWindow": "PT40M"
+  },
+  "server": { "apiProcessingTimeout": "3s" }
+}

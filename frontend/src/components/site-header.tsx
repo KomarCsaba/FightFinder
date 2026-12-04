@@ -11,6 +11,7 @@ export async function SiteHeader() {
     { href: "/training", label: t("training") },
     { href: "/schedule", label: t("schedule") },
     { href: "/gyms", label: t("gyms") },
+    { href: "/map", label: t("map") },
     { href: "/sports", label: t("sports") },
     { href: "/planner", label: t("planner") },
   ] as const;

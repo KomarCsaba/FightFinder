@@ -1,0 +1,9 @@
+{
+  "transitServiceStart": "-P1W",
+  "transitServiceEnd": "P1Y",
+  "osmDefaults": { "timeZone": "Europe/Budapest" },
+  "transitFeeds": [
+    { "type": "gtfs", "feedId": "BKK", "source": "budapest_gtfs.zip" }
+  ],
+  "osm": [ { "source": "budapest.osm.pbf" } ]
+}
